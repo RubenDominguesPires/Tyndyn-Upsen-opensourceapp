@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        marginBottom: 120,
+        marginBottom: 50,
         marginTop: 50,
         color: '#FFC629', // Título em amarelo
     },
