@@ -1,12 +1,22 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
+
   container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    backgroundColor: '#809BBF', // Cor de fundo cinza
+    paddingHorizontal: 25,
+    backgroundColor: '#809BBF', // Cor de fundo cinzento
+  },
+
+  title: {
+    marginTop: 40,
+    fontSize: 40,
+  },
+
+  text: {
+    marginTop: 15,
+    fontSize: 15,
+    marginRight: 70,
+    textAlign: "justify",
   },
 });
 
