@@ -1,29 +1,63 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import index from './screens/index';
-import PhoneLogginScreen from './screens/Phone-Loggin-Screen';
-import FacebookLoginScreen from './screens/test';
+import AppleLoginScreen from './screens/Apple-Login-Screen'
+import FacebookLoginScreen from './screens/FaceBook-Login-Screen';
+import PhoneLogginScreen from './screens/Phone-Login-Screen';
 
 const Stack = createStackNavigator();
 
+const MyTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    backgroundColor: '#809BBF', // cor de fundo
+  },
+};
+
 const App = () => {
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={MyTheme}>
       <Stack.Navigator initialRouteName="Login">
         <Stack.Screen
           name="Login"
-          component={index} // Oculta o cabeçalho para a tela de login
+          component={index}
+          options={{ headerShown: false }} // Oculta o cabeçalho para a tela de login
         />
+
+        {/* APPLE LOGIN NAVIGATION SYNTAX */}
         <Stack.Screen
-          name="PhoneLogin"
-          component={PhoneLogginScreen}
-        // Não ocultar o cabeçalho para mostrar o botão "Voltar"
+          name="AppleLogin"
+          component={AppleLoginScreen}
+          options={{
+            title: 'Login com Apple',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
         />
+
+
+        {/* FACEBOOK LOGIN NAVIGATION SYNTAX */}
         <Stack.Screen
           name="FaceBookLogin"
           component={FacebookLoginScreen}
-        // Não ocultar o cabeçalho para mostrar o botão "Voltar"
+          options={{
+            title: 'Login com Facebook',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
+
+        {/* PHONE LOGIN NAVIGATION SYNTAX */}
+        <Stack.Screen
+          name="PhoneLogin"
+          component={PhoneLogginScreen}
+          options={{
+            title: 'Login com Telefone',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>

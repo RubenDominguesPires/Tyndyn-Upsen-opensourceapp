@@ -33,10 +33,34 @@ const styles = StyleSheet.create({
         borderRadius: 50,
         marginBottom: 10,
     },
+
     buttonText: {
-        color: '#FFFFFF', // Cor do texto dos botões em branco
+        color: 'white',
         fontSize: 18,
         fontWeight: 'bold',
+    },
+
+    appleLoginButton: {
+        backgroundColor: 'black',
+    },
+    phoneLoginButton_background: {
+        backgroundColor: 'white',
+        color: 'black',
+    },
+
+    phoneLoginButton_innerText: {
+        color: 'black',
+    },
+
+    phoneLoginButton_iconLogo: {
+        color: 'black',
+    },
+
+    facebookLoginButton: {
+        backgroundColor: 'blue',
+    },
+    IconLogo: {
+        color: "white",
     },
 });
 
