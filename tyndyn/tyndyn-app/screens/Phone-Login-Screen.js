@@ -3,17 +3,41 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import PhoneInput from "react-native-phone-number-input";
 import styles from './screenStyles/phone-login-styles';
 import Icon from 'react-native-vector-icons/FontAwesome';
+
 const PhoneLoginScreen = () => {
   const [value, setValue] = useState("");
   const [formattedValue, setFormattedValue] = useState("");
   const [valid, setValid] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
   const phoneInput = useRef(null);
-
+  {/* Siddhu start*/ }
+  const sendPhoneNumber = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/api/users/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ phoneNumber: formattedValue })
+      });
+      const data = await response.json();
+      if (response.ok) {
+        Alert.alert("Success", "Phone number saved successfully");
+      } else {
+        throw new Error(data.message || "Failed to save phone number");
+      }
+    } catch (error) {
+      Alert.alert("Error", error.toString());
+    }
+  };
+  {/* Siddhu end */ }
   const handleCheckPhoneNumber = () => {
     const checkValid = phoneInput.current?.isValidNumber(value);
     setShowMessage(true);
     setValid(checkValid ? checkValid : false);
+    if (checkValid) {
+      sendPhoneNumber();
+    }
   };
 
   return (
@@ -42,19 +66,24 @@ const PhoneLoginScreen = () => {
         />
       </View>
       <View style={styles.subtitle_container}>
-        <Icon name="lock" />
-        <Text> Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
+        <Icon name="lock" style={styles.LockIcon} />
+        <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
+        <TouchableOpacity onPress={sendPhoneNumber}>
+          <View style={styles.circle}>
+            <Icon name="check" />
+          </View>
+        </TouchableOpacity>
       </View>
-      {/* <TouchableOpacity onPress={handleCheckPhoneNumber}>
+      <TouchableOpacity onPress={handleCheckPhoneNumber}>
         <Text style={styles.check}>Check</Text>
       </TouchableOpacity>
-      {showMessage && (                                           PHONE NUMER CHECK
+      {showMessage && (
         <View style={styles.Validation_message}>
           <Text>Value: {value}</Text>
           <Text>Formatted Value: {formattedValue}</Text>
           <Text>Valid: {valid ? "true" : "false"}</Text>
         </View>
-      )} */}
+      )}
     </View>
   );
 };

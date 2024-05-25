@@ -19,12 +19,12 @@ const styles = StyleSheet.create({
     marginBottom: 60,
     fontSize: 15,
     marginRight: 70,
-    textAlign: "justify",
+    textAlign: 'justify',
   },
 
   phoneInputContainer: {
-    borderRadius: 10, // Bordas redondas
-    overflow: "hidden",
+    borderRadius: 10,
+    overflow: 'hidden',
     borderWidth: 1,
     borderColor: "black",
   },
@@ -41,8 +41,33 @@ const styles = StyleSheet.create({
 
   subtitle_container: {
     marginTop: 15,
+    marginBottom: 200,
     flex: 1,
     flexDirection: 'row',
+    alignContent: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  subtitle: {
+    fontSize: 15,
+  },
+
+  LockIcon: {
+    fontSize: 15,
+    marginLeft: 45,
+    marginRight: 10,
+  },
+
+  circle: {
+    width: 50,
+    height: 50,
+    marginRight: 45,
+    borderRadius: 25,
+    backgroundColor: '#98B1D4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: 'white',
   },
 
 });
