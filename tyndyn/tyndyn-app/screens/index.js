@@ -39,6 +39,10 @@ const LoginScreen = () => {
       <TouchableOpacity style={[styles.loginButton, styles.phoneLoginButton_background]} onPress={PhoneLogin}>
         <Text style={[styles.buttonText, styles.phoneLoginButton_innerText]}> <Icon name='phone' size={20} color="#fff" style={[styles.IconLogo, styles.phoneLoginButton_iconLogo]} />  Utilizar número de teléfono</Text>
       </TouchableOpacity>
+      <Text style={{ marginTop: 20 }}>Al registrarte, aceptas nuestras <Text style={{ textDecorationLine: "underline" }}>Condiciones</Text>.</Text>
+      <Text>Consulta cómo utilizamos tus datos en nuestra</Text>
+      <Text style={{ textDecorationLine: "underline" }}>Política de privacidad.</Text>
+      <Text>No publicamos nada en Facebook</Text>
     </View>
   );
 };

@@ -5,6 +5,7 @@ import index from './screens/index';
 import AppleLoginScreen from './screens/Apple-Login-Screen'
 import FacebookLoginScreen from './screens/FaceBook-Login-Screen';
 import PhoneLogginScreen from './screens/Phone-Login-Screen';
+import NameSubmit from './screens/NameSubmit';
 
 const Stack = createStackNavigator();
 
@@ -55,6 +56,17 @@ const App = () => {
           component={PhoneLogginScreen}
           options={{
             title: 'Login com Telefone',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
+
+        {/* NAME SUBMITION NAVIGATION SYNTAX */}
+        <Stack.Screen
+          name="NameSubmit"
+          component={NameSubmit}
+          options={{
+            title: 'Name',
             headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
             headerTintColor: 'white', // cor do texto na barra de navegação
           }}

@@ -1,10 +1,13 @@
 import React, { useState, useRef } from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import PhoneInput from "react-native-phone-number-input";
+import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import styles from './screenStyles/phone-login-styles';
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 const PhoneLoginScreen = () => {
+
+  const navigation = useNavigation();
   const [value, setValue] = useState("");
   const [formattedValue, setFormattedValue] = useState("");
   const [valid, setValid] = useState(false);
@@ -12,30 +15,37 @@ const PhoneLoginScreen = () => {
   const phoneInput = useRef(null);
   {/* Siddhu start*/ }
   const sendPhoneNumber = async () => {
+    navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
+    console.log('Name Working');//<----- pires 
     try {
-      const response = await fetch('http://localhost:8000/api/users/', {
+      const response = await fetch('http://192.168.1.135:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ phoneNumber: formattedValue })
+        body: JSON.stringify({ phone_number: formattedValue, facebook_token: null, apple_id: null })
       });
+      console.log("Calling The api");
       const data = await response.json();
       if (response.ok) {
         Alert.alert("Success", "Phone number saved successfully");
-      } else {
+      }else {
         throw new Error(data.message || "Failed to save phone number");
       }
     } catch (error) {
       Alert.alert("Error", error.toString());
     }
   };
+
+
+
   {/* Siddhu end */ }
   const handleCheckPhoneNumber = () => {
     const checkValid = phoneInput.current?.isValidNumber(value);
     setShowMessage(true);
     setValid(checkValid ? checkValid : false);
     if (checkValid) {
+      console.log("Calling Submit number");
       sendPhoneNumber();
     }
   };

@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 50,
         marginTop: 50,
-        color: '#FFC629', // Título em amarelo
+        color: 'white',
     },
     companyName: {
         marginTop: 40,
