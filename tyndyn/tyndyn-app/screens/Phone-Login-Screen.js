@@ -12,24 +12,24 @@ const PhoneLoginScreen = () => {
   const [formattedValue, setFormattedValue] = useState("");
   const [valid, setValid] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
-  const phoneInput = useRef(null);
+
+  phoneInput = useRef(null);
   {/* Siddhu start*/ }
   const sendPhoneNumber = async () => {
-    navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
-    console.log('Name Working');//<----- pires 
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/register/', {
+      const response = await fetch('http://172.16.6.152:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({ phone_number: formattedValue, facebook_token: null, apple_id: null })
       });
-      console.log("Calling The api");
+      console.log("Calling The api " + formattedValue);
       const data = await response.json();
-      if (response.ok) {
-        Alert.alert("Success", "Phone number saved successfully");
-      }else {
+      if (response.status == 201) {
+        navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
+        console.log('Name Working');//<----- pires 
+      } else {
         throw new Error(data.message || "Failed to save phone number");
       }
     } catch (error) {
