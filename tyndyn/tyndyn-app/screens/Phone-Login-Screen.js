@@ -15,9 +15,15 @@ const PhoneLoginScreen = () => {
 
   phoneInput = useRef(null);
   {/* Siddhu start*/ }
+
+  const sendPhoneNumber2 = async () => { //TEMPORARY 
+    navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
+    console.log('Name Working');//<----- pires 
+  }
+
   const sendPhoneNumber = async () => {
     try {
-      const response = await fetch('http://172.16.6.152:8000/api/register/', {
+      const response = await fetch('http://192.168.1.135:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -27,8 +33,8 @@ const PhoneLoginScreen = () => {
       console.log("Calling The api " + formattedValue);
       const data = await response.json();
       if (response.status == 201) {
-        navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
-        console.log('Name Working');//<----- pires 
+        // navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
+        // console.log('Name Working');//<----- pires 
       } else {
         throw new Error(data.message || "Failed to save phone number");
       }
@@ -36,8 +42,6 @@ const PhoneLoginScreen = () => {
       Alert.alert("Error", error.toString());
     }
   };
-
-
 
   {/* Siddhu end */ }
   const handleCheckPhoneNumber = () => {
@@ -78,7 +82,7 @@ const PhoneLoginScreen = () => {
       <View style={styles.subtitle_container}>
         <Icon name="lock" style={styles.LockIcon} />
         <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
-        <TouchableOpacity onPress={sendPhoneNumber}>
+        <TouchableOpacity onPress={sendPhoneNumber2}>
           <View style={styles.circle}>
             <Icon name="check" />
           </View>
