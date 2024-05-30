@@ -28,7 +28,7 @@ DEBUG = True
 
 SITE_ID = 1
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["172.16.6.152"]
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8081",

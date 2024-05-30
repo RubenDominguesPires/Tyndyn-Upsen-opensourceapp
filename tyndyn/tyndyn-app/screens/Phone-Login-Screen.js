@@ -23,7 +23,7 @@ const PhoneLoginScreen = () => {
 
   const sendPhoneNumber = async () => {
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/register/', {
+      const response = await fetch('http://172.16.6.152:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
