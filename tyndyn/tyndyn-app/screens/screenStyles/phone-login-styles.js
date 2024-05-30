@@ -37,8 +37,6 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
 
-  // --------------------------- PART 2 -----------------------------------
-
   subtitle_container: {
     marginTop: 15,
     marginBottom: 200,

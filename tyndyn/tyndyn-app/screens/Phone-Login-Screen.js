@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, Keyboard } from "react-native";
 import PhoneInput from "react-native-phone-number-input";
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import styles from './screenStyles/phone-login-styles';
@@ -55,50 +55,52 @@ const PhoneLoginScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>¿Cuál es tu número?</Text>
-      <Text style={styles.text}>
-        Protegemos nuestra comunidad garantizando que cada perfil en Tyndyn es
-        real.
-      </Text>
-      <View style={styles.phoneInputContainer}>
-        <PhoneInput
-          ref={phoneInput}
-          defaultValue={value}
-          defaultCode="ES"
-          placeholder="Numéro de Teléfono"
-          layout="first"
-          onChangeText={(text) => {
-            setValue(text);
-          }}
-          onChangeFormattedText={(text) => {
-            setFormattedValue(text);
-          }}
-          withDarkTheme
-          withShadow
-          autoFocus
-        />
-      </View>
-      <View style={styles.subtitle_container}>
-        <Icon name="lock" style={styles.LockIcon} />
-        <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
-        <TouchableOpacity onPress={sendPhoneNumber2}>
-          <View style={styles.circle}>
-            <Icon name="check" />
-          </View>
-        </TouchableOpacity>
-      </View>
-      <TouchableOpacity onPress={handleCheckPhoneNumber}>
-        <Text style={styles.check}>Check</Text>
-      </TouchableOpacity>
-      {showMessage && (
-        <View style={styles.Validation_message}>
-          <Text>Value: {value}</Text>
-          <Text>Formatted Value: {formattedValue}</Text>
-          <Text>Valid: {valid ? "true" : "false"}</Text>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <View style={styles.container}>
+        <Text style={styles.title}>¿Cuál es tu número?</Text>
+        <Text style={styles.text}>
+          Protegemos nuestra comunidad garantizando que cada perfil en Tyndyn es
+          real.
+        </Text>
+        <View style={styles.phoneInputContainer}>
+          <PhoneInput
+            ref={phoneInput}
+            defaultValue={value}
+            defaultCode="ES"
+            placeholder="Numéro de Teléfono"
+            layout="first"
+            onChangeText={(text) => {
+              setValue(text);
+            }}
+            onChangeFormattedText={(text) => {
+              setFormattedValue(text);
+            }}
+            withDarkTheme
+            withShadow
+            autoFocus
+          />
         </View>
-      )}
-    </View>
+        <View style={styles.subtitle_container}>
+          <Icon name="lock" style={styles.LockIcon} />
+          <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
+          <TouchableOpacity onPress={sendPhoneNumber2}>
+            <View style={styles.circle}>
+              <Icon name="check" />
+            </View>
+          </TouchableOpacity>
+        </View>
+        <TouchableOpacity onPress={handleCheckPhoneNumber}>
+          <Text style={styles.check}>Check</Text>
+        </TouchableOpacity>
+        {showMessage && (
+          <View style={styles.Validation_message}>
+            <Text>Value: {value}</Text>
+            <Text>Formatted Value: {formattedValue}</Text>
+            <Text>Valid: {valid ? "true" : "false"}</Text>
+          </View>
+        )}
+      </View>
+    </TouchableWithoutFeedback>
   );
 };
 
