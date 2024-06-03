@@ -3,6 +3,7 @@ import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedba
 import styles from './screenStyles/NameSubmit-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 
 const NameSubmit = () => {
   const [name, setName] = useState('');
@@ -11,6 +12,10 @@ const NameSubmit = () => {
   const [year, setYear] = useState('');
   const [step, setStep] = useState(1);
   const [isFocused, setIsFocused] = useState(false);
+
+  const [check1, setCheck1] = useState(false);
+  const [check2, setCheck2] = useState(false);
+  const [check3, setCheck3] = useState(false);
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -53,7 +58,7 @@ const NameSubmit = () => {
               />
               <View style={styles.bottomBorder} />
             </View>
-            <View style={styles.subtitle_container}>
+            <View style={styles.submission_container}>
               <Icon name="eye" style={styles.EyeIcon} />
               <Text style={styles.subtitle}>Este aparecerá en tu perfil.</Text>
               <TouchableOpacity onPress={handleNext} >
@@ -67,7 +72,7 @@ const NameSubmit = () => {
         {step === 2 && (
           <View style={styles.column}>
             <ProgressBar progress={0.40} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
-            <Text style={styles.title}>¿Cuál es tu fecha de nacimiento?</Text>
+            <Text style={styles.title_page2}>¿Cuál es tu fecha de nacimiento?</Text>
             <View style={styles.row}>
               <View style={styles.column}>
                 <Text style={{ marginLeft: 15 }}>Dia</Text>
@@ -112,12 +117,101 @@ const NameSubmit = () => {
                 />
               </View>
             </View>
+            <View style={styles.row}>
+              <View style={styles.submission_container2}>
+                <Icon name="eye" style={styles.EyeIcon2} />
+                <Text style={styles.subtitle}>Tus possibles matches solo véran tu{"\n"}edad, no tu fecha de nacimiento</Text>
+                <TouchableOpacity onPress={handleNext} >
+                  <View style={styles.circle2}>
+                    <Icon name="check" />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
         {step === 3 && (
           <View style={styles.column}>
-            <Text>Teste</Text>
+            <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <View style={styles.GenderContainer}>
+              <View style={styles.row}>
+                <Text style={styles.title_page3}>¿Cuál es tu identidad de género?</Text>
+                <Text style={styles.subtitle_page3}>
+                  Elige lo que mejor te describa.{"\n"}
+                  Luego añade más informacíon sobre{"\n"}
+                  tu género si quieres. Conece lo que{"\n"}
+                  significa
+                </Text>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Mujer"
+                    checked={check1}
+                    onPress={() => setCheck1(!check1)}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Hombre"
+                    checked={check2}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck2(!check2)}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="No binario"
+                    checked={check3}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck3(!check3)}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.submission_container3}>
+                  <Icon name="eye" style={styles.EyeIcon3} />
+                  <Text style={styles.text3}>
+                    Siempre puedes actualizar esto más{"\n"}
+                    tarde. Estamos contigo.</Text>
+                  <TouchableOpacity onPress={handleNext} >
+                    <View style={styles.circle3}>
+                      <Icon name="check" />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+            <Button title="Previous" onPress={handlePrevious} />
+          </View>
+        )}
+        {step === 4 && (
+          <View style={styles.column}>
+            <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <View style={styles.Container_page4}>
+              <Text>teste</Text>
+            </View>
           </View>
         )}
       </View>

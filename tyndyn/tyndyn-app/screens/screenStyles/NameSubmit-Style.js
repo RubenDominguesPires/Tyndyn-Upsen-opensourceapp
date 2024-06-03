@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { Checkbox } from "react-native-paper";
 
 const styles = StyleSheet.create({
   // Common styles
@@ -14,6 +15,11 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  row_child1: {
+    marginBottom: 20,
+    flexDirection: 'row',
   },
   title: {
     marginTop: 25,
@@ -26,9 +32,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginRight: 70,
   },
-  subtitle_container: {
+  submission_container: {
     marginTop: 15,
-    marginBottom: 268,
+    marginBottom: 260,
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -67,8 +73,36 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignContent: 'flex-start',
   },
+  title_page2: {
+    marginTop: 25,
+    marginBottom: 40,
+    fontSize: 39,
+  },
+  submission_container2: {
+    marginTop: 70,
+    marginBottom: 10,
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  EyeIcon2: {
+    fontSize: 15,
+    marginRight: 10,
+    marginLeft: -25,
+  },
+  circle2: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    marginLeft: 20,
+    backgroundColor: '#98B1D4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: 'white',
+  },
+
   date_page2: {
     backgroundColor: 'white',
     borderRadius: 10,
@@ -76,7 +110,6 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     borderWidth: 1,
     padding: 15,
-    marginHorizontal: 10,
     marginTop: 3,
   },
   date1_page2: {
@@ -90,6 +123,64 @@ const styles = StyleSheet.create({
   date3_page2: {
     fontSize: 18,
     width: 79,
+  },
+
+  // PAGE 3
+  GenderContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+
+  title_page3: {
+    marginTop: 25,
+    marginBottom: 15,
+    fontSize: 39,
+  },
+
+  subtitle_page3: {
+    fontSize: 16,
+    marginBottom: 30,
+  },
+  text3: {
+    fontSize: 15,
+  },
+  CheckBox: {
+    marginLeft: 0,
+    height: 55,
+    justifyContent: 'center',
+    borderRadius: 20,
+  },
+  Box: {
+    width: "100%",
+  },
+  CheckBoxText: {
+    fontSize: 16,
+    flex: 1,
+    marginLeft: 10, // Ajuste conforme necessário
+  },
+
+  submission_container3: {
+    flexDirection: 'row',
+    marginTop: 20,
+    marginBottom: 10,
+    marginRight: 100,
+  },
+
+  EyeIcon3: {
+    fontSize: 15,
+    marginRight: 10,
+    marginLeft: -25,
+  },
+  circle3: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    marginLeft: 20,
+    backgroundColor: '#98B1D4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: 'white',
   },
 });
 
