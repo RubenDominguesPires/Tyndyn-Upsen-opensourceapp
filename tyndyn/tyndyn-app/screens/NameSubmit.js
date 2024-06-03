@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard } from "react-native";
+import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Switch } from "react-native";
 import styles from './screenStyles/NameSubmit-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 
 const NameSubmit = () => {
+
+  //PAGE 1/2
   const [name, setName] = useState('');
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
@@ -13,9 +15,14 @@ const NameSubmit = () => {
   const [step, setStep] = useState(1);
   const [isFocused, setIsFocused] = useState(false);
 
+  //PAGE 3
   const [check1, setCheck1] = useState(false);
   const [check2, setCheck2] = useState(false);
   const [check3, setCheck3] = useState(false);
+
+  //PAGE 4
+  const [isEnabled, setIsEnabled] = useState(false);
+  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -120,7 +127,7 @@ const NameSubmit = () => {
             <View style={styles.row}>
               <View style={styles.submission_container2}>
                 <Icon name="eye" style={styles.EyeIcon2} />
-                <Text style={styles.subtitle}>Tus possibles matches solo véran tu{"\n"}edad, no tu fecha de nacimiento</Text>
+                <Text style={styles.subtitle2}>Tus possibles matches solo véran tu{"\n"}edad, no tu fecha de nacimiento</Text>
                 <TouchableOpacity onPress={handleNext} >
                   <View style={styles.circle2}>
                     <Icon name="check" />
@@ -208,14 +215,55 @@ const NameSubmit = () => {
         )}
         {step === 4 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.55} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
             <View style={styles.Container_page4}>
-              <Text>teste</Text>
+              <View style={styles.row}>
+                <Text style={styles.title_page4}>¿Quieres mostrar tu género en tu perfil?</Text>
+                <Text style={styles.subtitle_page4}>
+                  Esto depende totalmente de ti y de{"\n"}
+                  lo que te apetezca hacer.
+                </Text>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.row_switch}>
+                  <Switch
+                    trackColor={{ true: 'grey' }}
+                    thumbColor={isEnabled ? 'white' : 'white'}
+                    ios_backgroundColor="grey"
+                    onValueChange={toggleSwitch}
+                    value={isEnabled}
+                  />
+                  <Text style={{ fontSize: 17, marginLeft: 10 }}>Oculto en tu perfil</Text>
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.genderDisplay}>
+                  <Text style={{ opacity: isEnabled ? 1 : 0.3 }}>Aparecerá como:</Text>
+                  <View style={[styles.genderBox, { opacity: isEnabled ? 1 : 0.3 }]}>
+                    <Text style={styles.genderText}>Mujer</Text>
+                  </View>
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.submission_container4}>
+                  <TouchableOpacity onPress={handleNext} >
+                    <View style={styles.circle4}>
+                      <Icon name="check" />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
+            <Button title="Previous" onPress={handlePrevious} />
+          </View>
+        )}
+        {step === 5 && (
+          <View>
+            <Text>teste</Text>
           </View>
         )}
       </View>
-    </TouchableWithoutFeedback>
+    </TouchableWithoutFeedback >
   );
 };
 

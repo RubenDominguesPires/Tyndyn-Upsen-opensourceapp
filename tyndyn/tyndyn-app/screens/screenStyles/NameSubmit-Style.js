@@ -17,10 +17,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
-  row_child1: {
-    marginBottom: 20,
-    flexDirection: 'row',
-  },
   title: {
     marginTop: 25,
     fontSize: 39,
@@ -41,6 +37,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 15,
+    marginRight: 80,
   },
   // Name submit page styles
   input: {
@@ -62,13 +59,12 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    marginLeft: 80,
     backgroundColor: '#98B1D4',
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: 'white',
   },
-  // Page 2 styles
+  // Page 2 styles ------------------------------------------------------------------------
   dateContainer: {
     flex: 1,
     flexDirection: 'row',
@@ -80,11 +76,16 @@ const styles = StyleSheet.create({
     fontSize: 39,
   },
   submission_container2: {
-    marginTop: 70,
+    marginTop: 40,
     marginBottom: 10,
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+  },
+
+  subtitle2: {
+    fontSize: 15,
+    marginRight: 15,
   },
 
   EyeIcon2: {
@@ -96,7 +97,6 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    marginLeft: 20,
     backgroundColor: '#98B1D4',
     justifyContent: 'center',
     alignItems: 'center',
@@ -106,10 +106,10 @@ const styles = StyleSheet.create({
   date_page2: {
     backgroundColor: 'white',
     borderRadius: 10,
-    height: 50,
     borderColor: 'black',
     borderWidth: 1,
     padding: 15,
+    height: 50,
     marginTop: 3,
   },
   date1_page2: {
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     width: 79,
   },
 
-  // PAGE 3
+  // PAGE 3 ------------------------------------------------------------------------
   GenderContainer: {
     flex: 1,
     flexDirection: 'row',
@@ -144,6 +144,7 @@ const styles = StyleSheet.create({
   },
   text3: {
     fontSize: 15,
+    marginRight: 5,
   },
   CheckBox: {
     marginLeft: 0,
@@ -176,12 +177,73 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    marginLeft: 20,
     backgroundColor: '#98B1D4',
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: 'white',
   },
+
+  //Page 4------------------------------------------------------------------------
+
+  Container_page4: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+
+  title_page4: {
+    marginTop: 25,
+    marginBottom: 15,
+    fontSize: 35,
+  },
+  subtitle_page4: {
+    fontSize: 16,
+    marginBottom: 30,
+  },
+  row_switch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  genderDisplay: {
+    width: '100%', // Ajuste conforme necessário
+    padding: 20,
+    borderWidth: 1,
+    borderColor: 'black',
+    borderRadius: 20,
+    marginTop: 15,
+    marginBottom: 150,
+  },
+  genderBox: {
+    marginTop: 10,
+    backgroundColor: 'black',
+    borderRadius: 25,
+    width: '30%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  genderText: {
+    fontSize: 17,
+    color: 'white',
+    padding: 7,
+  },
+
+  submission_container4: {
+    width: '100%',
+    marginLeft: 2,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
+  circle4: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#98B1D4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: 'white',
+  },
+
+
 });
 
 export default styles;
