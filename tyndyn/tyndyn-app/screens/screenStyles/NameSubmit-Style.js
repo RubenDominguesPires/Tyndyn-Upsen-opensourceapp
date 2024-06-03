@@ -3,11 +3,17 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   // Common styles
   container: {
+    flex: 1,
     paddingHorizontal: 40,
     backgroundColor: '#809BBF',
+    flexDirection: 'row',
+  },
+  column: {
     flex: 1,
     flexDirection: 'column',
-    position: "relative",
+  },
+  row: {
+    flexDirection: 'row',
   },
   title: {
     marginTop: 25,
@@ -56,41 +62,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'white',
   },
-  // Birth date page styles
-  container_page2: {
-    paddingHorizontal: 40,
-    backgroundColor: '#809BBF',
-    flex: 1,
-    flexDirection: 'column',
-    position: "relative",
-  },
-  title_page2: {
-    marginTop: 25,
-    fontSize: 39,
-  },
-  text_page2: {
-    color: 'black',
-    marginTop: 15,
-    marginBottom: 40,
-    fontSize: 16,
-    marginRight: 70,
-  },
-  subtitle_container_page2: {
-    marginTop: 15,
-    marginBottom: 268,
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  subtitle_page2: {
-    fontSize: 15,
-  },
-  birthDateContainer: {
+  // Page 2 styles
+  dateContainer: {
     flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'flex-start', // if you want to fill rows left to right
-    marginTop: 50,
+    alignContent: 'flex-start',
   },
   date_page2: {
     backgroundColor: 'white',
