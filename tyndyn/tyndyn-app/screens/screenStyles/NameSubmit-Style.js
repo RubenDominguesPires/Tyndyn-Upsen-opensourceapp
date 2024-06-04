@@ -245,15 +245,20 @@ const styles = StyleSheet.create({
 
   //PAGE 5 -------------------------------------------------------------
 
+  Container_page5: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    width: '100%',
+  },
   title_page5: {
     marginTop: 25,
     marginBottom: 15,
     fontSize: 35,
   },
-
   subtitle_page5: {
     fontSize: 16,
-    marginBottom: 30,
+    marginBottom: 13,
   },
   text5: {
     fontSize: 14,
@@ -281,6 +286,40 @@ const styles = StyleSheet.create({
     borderColor: 'white',
   },
 
+  //TESTES ________________________________________________________________________________________
+  innerBox: {
+    width: '100%', // Ajuste conforme necessário
+    marginTop: 5,
+    marginBottom: 5,
+    padding: 15,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  column_child1_page5: {
+    width: '80%',
+    justifyContent: 'center',
+  },
+  column_child2_page5: {
+    width: '20%',
+    justifyContent: 'center',
+  },
+  titleTeste: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  test5: {
+    fontSize: 16,
+    marginTop: 7,
+    color: '#787878',
+  },
+  testeCheckBox: {
+    backgroundColor: 'transparent',
+  },
+  testeCheckBoxText: {
+    // Qualquer estilo adicional que você precise
+  },
 
 });
 

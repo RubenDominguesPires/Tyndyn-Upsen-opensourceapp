@@ -266,7 +266,7 @@ const NameSubmit = () => {
         {step === 5 && (
           <View style={styles.column}>
             <ProgressBar progress={0.65} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
-            <View style={styles.GenderContainer}>
+            <View style={styles.Container_page5}>
               <View style={styles.row}>
                 <Text style={styles.title_page5}>Escoge un modo</Text>
                 <Text style={styles.subtitle_page5}>
@@ -277,48 +277,68 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Date"
-                    checked={check4}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck4(!check4)}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="BFF"
-                    checked={check5}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck5(!check5)}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Bizz"
-                    checked={check6}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"
-                    uncheckedColor="black"
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck6(!check6)}
-                  />
+                <View style={styles.Box_page5}>
+                  <View style={styles.row /*BOX ROW 1*/}>
+                    <View style={styles.innerBox}>
+                      <View style={styles.column_child1_page5}>
+                        <Text style={styles.titleTeste}>Date</Text>
+                        <Text style={styles.test5}>
+                          Encuentra a ese alguien{"\n"}
+                          especial
+                        </Text>
+                      </View>
+                      <View style={styles.column_child2_page5}>
+                        <CheckBox
+                          checked={check4}
+                          containerStyle={styles.testeCheckBox}
+                          checkedColor="black"
+                          uncheckedColor="black"
+                          textStyle={styles.testeCheckBoxText}
+                          onPress={() => setCheck4(!check4)}
+                        />
+                      </View>
+                    </View>
+                  </View>
+                  <View style={styles.row /*BOX ROW 2*/}>
+                    <View style={styles.innerBox}>
+                      <View style={styles.column_child1_page5}>
+                        <Text style={styles.titleTeste}>BFF</Text>
+                        <Text style={styles.test5}>
+                          Has nuevas amistades en cada etapa de tu vida
+                        </Text>
+                      </View>
+                      <View style={styles.column_child2_page5}>
+                        <CheckBox
+                          checked={check4}
+                          containerStyle={styles.testeCheckBox}
+                          checkedColor="black"
+                          uncheckedColor="black"
+                          textStyle={styles.testeCheckBoxText}
+                          onPress={() => setCheck4(!check4)}
+                        />
+                      </View>
+                    </View>
+                  </View>
+                  <View style={styles.row /*BOX ROW 3*/}>
+                    <View style={styles.innerBox}>
+                      <View style={styles.column_child1_page5}>
+                        <Text style={styles.titleTeste}>Bizz</Text>
+                        <Text style={styles.test5}>
+                          Lleva tu carrera al siguiente nivel
+                        </Text>
+                      </View>
+                      <View style={styles.column_child2_page5}>
+                        <CheckBox
+                          checked={check4}
+                          containerStyle={styles.testeCheckBox}
+                          checkedColor="black"
+                          uncheckedColor="black"
+                          textStyle={styles.testeCheckBoxText}
+                          onPress={() => setCheck4(!check4)}
+                        />
+                      </View>
+                    </View>
+                  </View>
                 </View>
               </View>
               <View style={styles.row}>
