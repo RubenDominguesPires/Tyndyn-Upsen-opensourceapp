@@ -143,8 +143,8 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   text3: {
-    fontSize: 15,
-    marginRight: 5,
+    fontSize: 13,
+    marginRight: 50,
   },
   CheckBox: {
     marginLeft: 0,
@@ -162,10 +162,10 @@ const styles = StyleSheet.create({
   },
 
   submission_container3: {
+    alignItems: 'center',
     flexDirection: 'row',
     marginTop: 20,
     marginBottom: 10,
-    marginRight: 100,
   },
 
   EyeIcon3: {
@@ -234,6 +234,44 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   circle4: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#98B1D4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: 'white',
+  },
+
+  //PAGE 5 -------------------------------------------------------------
+
+  title_page5: {
+    marginTop: 25,
+    marginBottom: 15,
+    fontSize: 35,
+  },
+
+  subtitle_page5: {
+    fontSize: 16,
+    marginBottom: 30,
+  },
+  text5: {
+    fontSize: 14,
+    marginRight: 10,
+  },
+  submission_container5: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 10,
+  },
+
+  EyeIcon5: {
+    fontSize: 15,
+    marginRight: 10,
+    marginLeft: -25,
+  },
+  circle5: {
     width: 50,
     height: 50,
     borderRadius: 25,

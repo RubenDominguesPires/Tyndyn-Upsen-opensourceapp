@@ -24,6 +24,11 @@ const NameSubmit = () => {
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
+  //PAGE 5
+  const [check4, setCheck4] = useState(false);
+  const [check5, setCheck5] = useState(false);
+  const [check6, setCheck6] = useState(false);
+
   const handleFocus = () => {
     setIsFocused(true);
   };
@@ -201,7 +206,8 @@ const NameSubmit = () => {
                   <Icon name="eye" style={styles.EyeIcon3} />
                   <Text style={styles.text3}>
                     Siempre puedes actualizar esto más{"\n"}
-                    tarde. Estamos contigo.</Text>
+                    tarde. Estamos contigo.
+                  </Text>
                   <TouchableOpacity onPress={handleNext} >
                     <View style={styles.circle3}>
                       <Icon name="check" />
@@ -258,8 +264,78 @@ const NameSubmit = () => {
           </View>
         )}
         {step === 5 && (
-          <View>
-            <Text>teste</Text>
+          <View style={styles.column}>
+            <ProgressBar progress={0.65} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <View style={styles.GenderContainer}>
+              <View style={styles.row}>
+                <Text style={styles.title_page5}>Escoge un modo</Text>
+                <Text style={styles.subtitle_page5}>
+                  ¡Tyndyn te permite entablar{"\n"}
+                  relaciones de todo tipo! Una vez{"\n"}
+                  esté listo tu perfil, podrás cambiar{"\n"}
+                  de un modo a otro.
+                </Text>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Date"
+                    checked={check4}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck4(!check4)}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="BFF"
+                    checked={check5}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck5(!check5)}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Bizz"
+                    checked={check6}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"
+                    uncheckedColor="black"
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck6(!check6)}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.submission_container5}>
+                  <Icon name="eye" style={styles.EyeIcon5} />
+                  <Text style={styles.text5}>
+                    Solo se mostrará tu perfil a la gente que{"\n"}
+                    esté en el mismo modo.</Text>
+                  <TouchableOpacity onPress={handleNext} >
+                    <View style={styles.circle5}>
+                      <Icon name="check" />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+            <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
       </View>
