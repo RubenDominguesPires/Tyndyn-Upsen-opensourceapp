@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User
+from .models import User , UserPreference
 
 class User_info(serializers.ModelSerializer):
     class Meta:
@@ -19,6 +19,11 @@ class UserLoginSerializer(serializers.ModelSerializer):
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'dob', 'gender', 'location', 'bio', 'profile_pic']
+        fields = ['id', 'username', 'dob', 'gender', 'location', 'bio', 'profile_pic',"notifications","show_gender","mode"]
 
-
+class UserPrefer(serializers.ModelSerializer):
+    username = serializers.CharField(source='user.username', read_only=True)
+    preference = serializers.CharField(source='preference.name', read_only=True)
+    class Meta:
+        model = UserPreference
+        fields = ["id","username","preference"]

@@ -1,5 +1,4 @@
 import { StyleSheet } from "react-native";
-import { Checkbox } from "react-native-paper";
 
 const styles = StyleSheet.create({
   // Common styles
@@ -16,10 +15,12 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    width: '100%',
   },
   title: {
     marginTop: 25,
-    fontSize: 39,
+    fontSize: 37,
+    fontWeight: '500',
   },
   text: {
     color: 'black',
@@ -73,7 +74,8 @@ const styles = StyleSheet.create({
   title_page2: {
     marginTop: 25,
     marginBottom: 40,
-    fontSize: 39,
+    fontSize: 34,
+    fontWeight: '500',
   },
   submission_container2: {
     marginTop: 40,
@@ -135,7 +137,8 @@ const styles = StyleSheet.create({
   title_page3: {
     marginTop: 25,
     marginBottom: 15,
-    fontSize: 39,
+    fontSize: 35,
+    fontWeight: '500',
   },
 
   subtitle_page3: {
@@ -194,13 +197,14 @@ const styles = StyleSheet.create({
   title_page4: {
     marginTop: 25,
     marginBottom: 15,
-    fontSize: 35,
+    fontSize: 33,
+    fontWeight: '500',
   },
   subtitle_page4: {
     fontSize: 16,
     marginBottom: 30,
   },
-  row_switch: {
+  switch: {
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -254,7 +258,8 @@ const styles = StyleSheet.create({
   title_page5: {
     marginTop: 25,
     marginBottom: 15,
-    fontSize: 35,
+    fontSize: 33,
+    fontWeight: '500',
   },
   subtitle_page5: {
     fontSize: 16,
@@ -267,7 +272,7 @@ const styles = StyleSheet.create({
   submission_container5: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 10,
     marginBottom: 10,
   },
 
@@ -285,8 +290,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'white',
   },
-
-  //TESTES ________________________________________________________________________________________
   innerBox: {
     width: '100%', // Ajuste conforme necessário
     marginTop: 5,
@@ -297,6 +300,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  title_Row_page5: {
+    fontSize: 17,
+    fontWeight: 'bold',
+  },
   column_child1_page5: {
     width: '80%',
     justifyContent: 'center',
@@ -305,22 +312,51 @@ const styles = StyleSheet.create({
     width: '20%',
     justifyContent: 'center',
   },
-  titleTeste: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  test5: {
+  subtitle_row_page5: {
     fontSize: 16,
     marginTop: 7,
     color: '#787878',
   },
-  testeCheckBox: {
-    backgroundColor: 'transparent',
-  },
-  testeCheckBoxText: {
-    // Qualquer estilo adicional que você precise
-  },
 
+  //PAGE 6 ---------------------------------------------------------------------------------------------
+
+  Container_page6: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  title_page6: {
+    marginTop: 25,
+    marginBottom: 15,
+    fontSize: 33,
+    fontWeight: '500',
+  },
+  subtitle_page6: {
+    fontSize: 16,
+    marginBottom: 13,
+  },
+  circle6: {
+    marginTop: 100,
+    width: 70,
+    height: 70,
+    borderRadius: 40,
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  Button_page6: {
+    width: '100%',
+    height: 50,
+    backgroundColor: 'white', // Cor de fundo dos botões em amarelo
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 80,
+    borderRadius: 50,
+  },
+  ButtonText_page6: {
+    fontSize: 17,
+    fontWeight: 'bold',
+  },
 });
 
 export default styles;

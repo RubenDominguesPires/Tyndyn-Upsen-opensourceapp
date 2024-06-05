@@ -6,6 +6,7 @@ import AppleLoginScreen from './screens/Apple-Login-Screen'
 import FacebookLoginScreen from './screens/FaceBook-Login-Screen';
 import PhoneLogginScreen from './screens/Phone-Login-Screen';
 import NameSubmit from './screens/NameSubmit';
+import Hobbies from './screens/Hobbies-Screen';
 
 const Stack = createStackNavigator();
 
@@ -71,8 +72,17 @@ const App = () => {
             headerTintColor: 'white', // cor do texto na barra de navegação
           }}
         />
+        <Stack.Screen
+          name="HobbieScreen"
+          component={Hobbies}
+          options={{
+            title: 'Hobbies',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
       </Stack.Navigator>
-    </NavigationContainer>
+    </NavigationContainer >
   );
 };
 

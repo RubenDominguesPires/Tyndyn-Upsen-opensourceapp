@@ -1,14 +1,29 @@
 from rest_framework import viewsets
-from .models import User
+from .models import User,UserPreference,Item
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import User_info,UserLoginSerializer,UserProfileSerializer
+from .serializers import User_info,UserLoginSerializer,UserProfileSerializer,UserPrefer
 import jwt
 import datetime
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
-from rest_framework.permissions import IsAuthenticated
+
+
+def authenticate(request):
+    try:
+        token = request.COOKIES.get('jwt')
+        if not token:
+            raise ValueError("Refresh token is required")
+        
+        payload = jwt.decode(token, "secret", algorithms=["HS256"])
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise ValueError("Invalid token format")
+    except jwt.ExpiredSignatureError:
+        raise ValueError("JWT token has expired")
+    except (jwt.DecodeError, User.DoesNotExist):
+        raise ValueError("Invalid JWT token")
 
 
 def handle_login_or_register(login_method, login_details):
@@ -54,32 +69,36 @@ class RegisterView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class ProfileView(APIView):
-    def post(self,request):
-        pass
-
-    def get(self, request):
+    def _get_user(self, request):
         try:
-            token = request.COOKIES.get('jwt')
-            if not token:
-                return Response({"error": "Refresh token is required"}, status=status.HTTP_400_BAD_REQUEST)
-            
-            try:
-                payload = jwt.decode(token,"secret",algorithms=["HS256"])
-            except jwt.ExpiredSignatureError:
-                return Response({"error": "Invalid token format"}, status=status.HTTP_400_BAD_REQUEST)
-            print("Decoded token:", token)
+            payload = authenticate(request)
             user_id = payload["id"]
-            user = User.objects.get(pk=user_id)
-        except jwt.ExpiredSignatureError:
-            return Response({"error": "JWT token has expired"}, status=status.HTTP_401_UNAUTHORIZED)
-        except (jwt.DecodeError, User.DoesNotExist):
-            return Response({"error": "Invalid JWT token"}, status=status.HTTP_401_UNAUTHORIZED)
+            return User.objects.get(pk=user_id)
+        except ValueError as e:
+            return None
+
+    def _handle_post_request(self, request):
+        user = self._get_user(request)
+        if not user:
+            return Response({"error": "Authentication failed"}, status=status.HTTP_400_BAD_REQUEST)
 
         serializer = UserProfileSerializer(user, data=request.data, partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def post(self, request):
+        return self._handle_post_request(request)
+
+    def get(self, request):
+        user = self._get_user(request)
+        if not user:
+            return Response({"error": "Authentication failed"}, status=status.HTTP_400_BAD_REQUEST)
+
+        serializer = UserProfileSerializer(user)
+        return Response(serializer.data)
+
 
 
 class UserLogout(APIView):
@@ -94,3 +113,8 @@ class UserLogout(APIView):
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class = User_info
+
+
+class UserPreferenceViewSet(viewsets.ModelViewSet):
+    queryset = UserPreference.objects.all()
+    serializer_class = UserPrefer

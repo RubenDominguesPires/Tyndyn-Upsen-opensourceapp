@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 
+
 class User(AbstractUser):
     phone_number = models.CharField(max_length=50, blank=True, null=True, unique=True)
     facebook_token = models.CharField(max_length=250, blank=True, null=True, unique=True)
@@ -11,7 +12,13 @@ class User(AbstractUser):
     gender = models.CharField(max_length=100, null=True)
     location = models.CharField(max_length=250, blank=True, null=True)
     bio = models.CharField(max_length=350, blank=True, null=True)
+    mode = models.CharField(max_length=50,blank=True,null=True)
+    show_gender = models.BooleanField(default=False)
+    notifications = models.BooleanField(default=False)
     profile_pic = models.ImageField(upload_to='profile_pics/', blank=True, null=True)
+
+    def __str__(self):
+        return self.username if self.username else 'No Name'
 
     def clean(self):
         if self.phone_number and (self.facebook_token or self.apple_id):
@@ -26,12 +33,26 @@ class User(AbstractUser):
     user_permissions = models.ManyToManyField('auth.Permission', related_name='+')
 
 
-class Hobby(models.Model):
-    name = models.CharField(max_length=200)
+class Categories(models.Model):
+    name = models.CharField(max_length=100)
 
-class UserHobby(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="hobbies")
-    hobby = models.ForeignKey(Hobby, on_delete=models.CASCADE, related_name="users")
+    def __str__(self):
+        return self.name if self.name else 'No Name'
+
+class Item(models.Model):
+    category = models.ForeignKey(Categories,on_delete=models.CASCADE)
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name if self.name else 'No Name'
+
+class UserPreference(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    preference = models.ForeignKey(Item,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.user} - {self.preference}" if f"{self.user} - {self.preference}" else 'No Name'
+
 
 class Match(models.Model):
     user1 = models.ForeignKey(User, on_delete=models.CASCADE, related_name="matches_as_user1")

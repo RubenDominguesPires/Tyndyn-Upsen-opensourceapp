@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { startTransition, useState } from "react";
 import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Switch } from "react-native";
 import styles from './screenStyles/NameSubmit-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
+import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 
 const NameSubmit = () => {
 
@@ -29,6 +30,12 @@ const NameSubmit = () => {
   const [check5, setCheck5] = useState(false);
   const [check6, setCheck6] = useState(false);
 
+  //PAGE 6
+  const navigation = useNavigation(); // Obtém o objeto de navegação
+  const Hobbies = () => {
+    navigation.navigate('HobbieScreen'); // Redireciona para a tela PhoneLogin
+    console.log('Hobbie navigation working');
+  };
   const handleFocus = () => {
     setIsFocused(true);
   };
@@ -45,17 +52,39 @@ const NameSubmit = () => {
     setStep(step - 1);
   };
 
-  const handleSubmit = () => {
-    // Perform form submission logic
-    console.log("Form submitted with name:", name);
+  const handleSubmit = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/api/profile/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: name,
+          dob: `${year}-${month}-${day}`,
+          gender: check1 ? "Mujer" : check2 ? "Hombre" : check3 ? "No binario" : "",
+          show_gender: isEnabled,
+          mode: check4 ? "Date" : check5 ? "BFF" : check6 ? "Bizz" : ""
+        })
+      });
+
+      const data = await response.json();
+
+      console.log("Profile submitted successfully:", data);
+      // Add logic here for what to do after successful submission
+    } catch (error) {
+      console.error("Error submitting profile:", error);
+      // Add logic here for error handling
+    }
   };
+
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <View style={styles.container}>
         {step === 1 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.15} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title}>¿Cómo te llamas?</Text>
             <Text style={styles.text}>Ten en cuenta que no podrás cambiarlo más adelante.</Text>
             <Text style={{ marginLeft: 8 }}>Nombre</Text>
@@ -83,7 +112,7 @@ const NameSubmit = () => {
         )}
         {step === 2 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.40} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title_page2}>¿Cuál es tu fecha de nacimiento?</Text>
             <View style={styles.row}>
               <View style={styles.column}>
@@ -145,7 +174,7 @@ const NameSubmit = () => {
         )}
         {step === 3 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <View style={styles.GenderContainer}>
               <View style={styles.row}>
                 <Text style={styles.title_page3}>¿Cuál es tu identidad de género?</Text>
@@ -231,7 +260,7 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <View style={styles.row_switch}>
+                <View style={styles.switch}>
                   <Switch
                     trackColor={{ true: 'grey' }}
                     thumbColor={isEnabled ? 'white' : 'white'}
@@ -281,8 +310,8 @@ const NameSubmit = () => {
                   <View style={styles.row /*BOX ROW 1*/}>
                     <View style={styles.innerBox}>
                       <View style={styles.column_child1_page5}>
-                        <Text style={styles.titleTeste}>Date</Text>
-                        <Text style={styles.test5}>
+                        <Text style={styles.title_Row_page5}>Date</Text>
+                        <Text style={styles.subtitle_row_page5}>
                           Encuentra a ese alguien{"\n"}
                           especial
                         </Text>
@@ -290,10 +319,8 @@ const NameSubmit = () => {
                       <View style={styles.column_child2_page5}>
                         <CheckBox
                           checked={check4}
-                          containerStyle={styles.testeCheckBox}
                           checkedColor="black"
                           uncheckedColor="black"
-                          textStyle={styles.testeCheckBoxText}
                           onPress={() => setCheck4(!check4)}
                         />
                       </View>
@@ -302,19 +329,17 @@ const NameSubmit = () => {
                   <View style={styles.row /*BOX ROW 2*/}>
                     <View style={styles.innerBox}>
                       <View style={styles.column_child1_page5}>
-                        <Text style={styles.titleTeste}>BFF</Text>
-                        <Text style={styles.test5}>
+                        <Text style={styles.title_Row_page5}>BFF</Text>
+                        <Text style={styles.subtitle_row_page5}>
                           Has nuevas amistades en cada etapa de tu vida
                         </Text>
                       </View>
                       <View style={styles.column_child2_page5}>
                         <CheckBox
-                          checked={check4}
-                          containerStyle={styles.testeCheckBox}
+                          checked={check5}
                           checkedColor="black"
                           uncheckedColor="black"
-                          textStyle={styles.testeCheckBoxText}
-                          onPress={() => setCheck4(!check4)}
+                          onPress={() => setCheck5(!check5)}
                         />
                       </View>
                     </View>
@@ -322,19 +347,17 @@ const NameSubmit = () => {
                   <View style={styles.row /*BOX ROW 3*/}>
                     <View style={styles.innerBox}>
                       <View style={styles.column_child1_page5}>
-                        <Text style={styles.titleTeste}>Bizz</Text>
-                        <Text style={styles.test5}>
+                        <Text style={styles.title_Row_page5}>Bizz</Text>
+                        <Text style={styles.subtitle_row_page5}>
                           Lleva tu carrera al siguiente nivel
                         </Text>
                       </View>
                       <View style={styles.column_child2_page5}>
                         <CheckBox
-                          checked={check4}
-                          containerStyle={styles.testeCheckBox}
+                          checked={check6}
                           checkedColor="black"
                           uncheckedColor="black"
-                          textStyle={styles.testeCheckBoxText}
-                          onPress={() => setCheck4(!check4)}
+                          onPress={() => setCheck6(!check6)}
                         />
                       </View>
                     </View>
@@ -353,6 +376,43 @@ const NameSubmit = () => {
                     </View>
                   </TouchableOpacity>
                 </View>
+              </View>
+            </View>
+            <Button title="Previous" onPress={handlePrevious} />
+          </View>
+        )}
+        {step === 6 && (
+          <View style={styles.column}>
+            <View style={styles.Container_page6}>
+              <View style={styles.row}>
+                <View style={styles.circle6}>
+                  <Icon name="comment"
+                    style={{ fontSize: 40, }}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.title_page6}>
+                  Haz nuevas {"\n"}
+                  amistades en cada {"\n"}
+                  etapa de tu vida
+                </Text>
+                <Text style={styles.subtitle_page6}>
+                  BFF te ayudará a hacer nuevas{"\n"}
+                  amistades, tanto si acabas de{"\n"}
+                  mudarte a otra ciudad como si solo{"\n"}
+                  quieres expandir tu círculo social.
+                </Text>
+              </View>
+              <View style={styles.row}>
+                <TouchableOpacity style={[styles.Button_page6, styles.Button_background_page6]} onPress={() => {
+                  // handleSubmit();
+                  Hobbies();
+                }}>
+                  <Text style={styles.ButtonText_page6}>
+                    Entendido
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
             <Button title="Previous" onPress={handlePrevious} />
