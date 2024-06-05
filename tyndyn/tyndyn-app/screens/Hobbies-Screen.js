@@ -1059,98 +1059,96 @@ const Hobbies = () => {
               </Text>
             </View>
             <View style={styles.row_Box}>
-              <ScrollView>
-                <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="Soltera"
-                      checked={check1}
-                      onPress={() => setCheck1(!check1)}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                    />
-                  </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Soltera"
+                    checked={check1}
+                    onPress={() => setCheck1(!check1)}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                  />
                 </View>
-                <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="En una relación"
-                      checked={check2}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck2(!check2)}
-                    />
-                  </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="En una relación"
+                    checked={check2}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck2(!check2)}
+                  />
                 </View>
-                <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="Comprometida"
-                      checked={check3}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck3(!check3)}
-                    />
-                  </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Comprometida"
+                    checked={check3}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck3(!check3)}
+                  />
                 </View>
-                <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="Casada"
-                      checked={check3}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck3(!check3)}
-                    />
-                  </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Casada"
+                    checked={check3}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck3(!check3)}
+                  />
                 </View>
-                {/* <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="Es complicado"
-                      checked={check3}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck3(!check3)}
-                    />
-                  </View>
+              </View>
+              {/* <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Es complicado"
+                    checked={check3}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck3(!check3)}
+                  />
                 </View>
-                <View style={styles.row}>
-                  <View style={styles.Box}>
-                    <CheckBox
-                      center
-                      iconRight
-                      title="Divorciada"
-                      checked={check3}
-                      containerStyle={styles.CheckBox}
-                      checkedColor="black"   // Define a cor do ícone quando está marcado
-                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                      textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck3(!check3)}
-                    />
-                  </View>
-                </View> */}
-              </ScrollView>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.Box}>
+                  <CheckBox
+                    center
+                    iconRight
+                    title="Divorciada"
+                    checked={check3}
+                    containerStyle={styles.CheckBox}
+                    checkedColor="black"   // Define a cor do ícone quando está marcado
+                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                    textStyle={styles.CheckBoxText}
+                    onPress={() => setCheck3(!check3)}
+                  />
+                </View>
+              </View> */}
             </View>
           </View>
           <View style={styles.row_submit}>
