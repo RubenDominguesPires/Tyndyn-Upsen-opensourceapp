@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User , UserPreference
+from .models import User , UserPreference,Item
 
 class User_info(serializers.ModelSerializer):
     class Meta:
@@ -16,14 +16,34 @@ class UserLoginSerializer(serializers.ModelSerializer):
         model = User
         fields = ['id',"phone_number","facebook_token","apple_id"]
 
-class UserProfileSerializer(serializers.ModelSerializer):
+
+class ProfileSavingSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'username', 'dob', 'gender', 'location', 'bio', 'profile_pic',"notifications","show_gender","mode"]
 
-class UserPrefer(serializers.ModelSerializer):
-    username = serializers.CharField(source='user.username', read_only=True)
-    preference = serializers.CharField(source='preference.name', read_only=True)
+
+class ItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Item
+        fields = ['id', 'category', 'name']
+
+class UserPreferenceSerializer(serializers.ModelSerializer):
+    preference = ItemSerializer()
+
     class Meta:
         model = UserPreference
-        fields = ["id","username","preference"]
+        fields = ['user', 'preference']
+
+class MultipleUserPreferencesSerializer(serializers.Serializer):
+    preferences = serializers.ListField(child=serializers.PrimaryKeyRelatedField(queryset=Item.objects.all()))
+
+    def create(self, validated_data):
+        user_id = self.context['user']
+        user = User.objects.get(id = user_id)
+        user_preferences = []
+        for preference_pk in validated_data['preferences']:
+            print(user,user_id)
+            user_preference, _ = UserPreference.objects.update_or_create(user=user, preference=preference_pk)
+            user_preferences.append(user_preference)
+        return user_preferences

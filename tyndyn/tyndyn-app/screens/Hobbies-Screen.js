@@ -4,7 +4,6 @@ import styles from './screenStyles/Hobbies-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
-import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 
 const Hobbies = () => {
 
@@ -17,6 +16,9 @@ const Hobbies = () => {
   const [check1, setCheck1] = useState(false);
   const [check2, setCheck2] = useState(false);
   const [check3, setCheck3] = useState(false);
+  const [check4, setCheck4] = useState(false);
+  const [check5, setCheck5] = useState(false);
+  const [check6, setCheck6] = useState(false);
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -1045,130 +1047,261 @@ const Hobbies = () => {
         </View>
       )}
       {step === 3 && (
-        <View style={[styles.column, { backgroundColor: 'red' }]}>
-          <ProgressBar progress={0.70} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
-          <View style={[styles.container2, { backgroundColor: 'green' }]}>
-            <View style={styles.row}>
-              <Text style={styles.title}>
-                Situación{"\n"}
-                sentimental
-              </Text>
-              <Text style={styles.subtitle}>
-                Puedes cambiar esto más tarde.{"\n"}
-                Aparecerá en tu perfil.
-              </Text>
+        <View>
+          <ProgressBar progress={0.75} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+          <View style={styles.column_page3}>
+            <View style={styles.container2_page3}>
+              <Icon name="heart-o" style={styles.iconheart} />
+              <View style={styles.row}>
+                <Text style={[styles.title, { marginTop: 20 }]}>
+                  Situación{"\n"}
+                  sentimental
+                </Text>
+                <Text style={styles.subtitle_page3}>
+                  Puedes cambiar esto más tarde.{"\n"}
+                  Aparecerá en tu perfil.
+                </Text>
+              </View>
             </View>
-            <View style={styles.row_Box}>
+            <ScrollView>
               <View style={styles.row}>
                 <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Soltera"
-                    checked={check1}
-                    onPress={() => setCheck1(!check1)}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="En una relación"
-                    checked={check2}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck2(!check2)}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Comprometida"
-                    checked={check3}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck3(!check3)}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Casada"
-                    checked={check3}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck3(!check3)}
-                  />
-                </View>
-              </View>
-              {/* <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Es complicado"
-                    checked={check3}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck3(!check3)}
-                  />
-                </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Divorciada"
-                    checked={check3}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck3(!check3)}
-                  />
-                </View>
-              </View> */}
-            </View>
-          </View>
-          <View style={styles.row_submit}>
-            <View style={styles.submit}>
-              <View style={[styles.column_submit, styles.column_submit1_page3]}>
-                <TouchableOpacity>
-                  <Text>Omitir</Text>
-                </TouchableOpacity>
-              </View>
-              <View style={[styles.column_submit, styles.column_submit3_page3]}>
-                <TouchableOpacity onPress={handleNext}>
-                  <View style={[styles.circle]}>
-                    <Icon name="check" />
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="Soltera"
+                        checked={check1}
+                        onPress={() => setCheck1(!check1)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
                   </View>
-                </TouchableOpacity>
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="En una relación"
+                        checked={check2}
+                        onPress={() => setCheck2(!check2)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
+                  </View>
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="Comprometida"
+                        checked={check3}
+                        onPress={() => setCheck3(!check3)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
+                  </View>
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="Casada"
+                        checked={check4}
+                        onPress={() => setCheck4(!check4)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
+                  </View>
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="Es complicado"
+                        checked={check5}
+                        onPress={() => setCheck5(!check5)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
+                  </View>
+                  <View style={styles.row}>
+                    <View style={styles.Box}>
+                      <CheckBox
+                        center
+                        iconRight
+                        title="Divorciada"
+                        checked={check6}
+                        onPress={() => setCheck6(!check6)}
+                        containerStyle={styles.CheckBox}
+                        checkedColor="black"   // Define a cor do ícone quando está marcado
+                        uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                        textStyle={styles.CheckBoxText}
+                      />
+                    </View>
+                  </View>
+                </View>
               </View>
-              <Button title="Previous" onPress={handlePrevious} />
+            </ScrollView>
+            <View style={styles.row}>
+              <View style={styles.submit}>
+                <View style={[styles.column_submit, styles.column_submit1_page3]}>
+                  <TouchableOpacity>
+                    <Text>Omitir</Text>
+                  </TouchableOpacity>
+                </View>
+                <View style={[styles.column_submit, styles.column_submit3_page3]}>
+                  <TouchableOpacity onPress={handleNext}>
+                    <View style={[styles.circle]}>
+                      <Icon name="check" />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+                <Button title="Previous" onPress={handlePrevious} />
+              </View>
             </View>
           </View>
         </View>
+      )}
+      {step === 4 && (
+        <View style={styles.column}>
+          <View style={styles.container_page4}>
+            <View style={styles.row}>
+              <View style={styles.circle_page4}>
+                <Icon name="clock-o"
+                  style={{ fontSize: 40, }}
+                />
+              </View>
+            </View>
+            <View style={styles.row}>
+              <Text style={styles.title_page4}>
+                72 horas para{"\n"}
+                conectar
+              </Text>
+              <Text style={styles.subtitle_page4}>
+                Los matches caducan en 72 horas si{"\n"}
+                ninguna de las partes intercambia{"\n"}
+                ningún mensaje.
+              </Text>
+            </View>
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.Button_page4} onPress={handleNext}>
+                <Text style={styles.ButtonText_page4}>
+                  Entendido
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <Button title="Previous" onPress={handlePrevious} />
+        </View>
+      )}
+      {step === 5 && (
+        <View style={styles.column}>
+          <View style={styles.container_page5}>
+            <View style={styles.row}>
+              <Text style={styles.title_page5}>
+                SER AMABLE{"\n"}
+                ESTÁ{"\n"}
+                DE MODA
+              </Text>
+              <Text style={styles.subtitle_page5}>
+                Aquí tratamos a todas la personas{"\n"}
+                con amabilidad y respeto; sin importar{"\n"}
+                su raza, nacionalidad, etnia, color de{"\n"}
+                piel, capacidad, talla, sexo, identidad{"\n"}
+                de género u orientación sexual.
+              </Text>
+              <Text style={styles.subtitle_page5}>
+                Para que Tyndyn siga siendo un lugar{"\n"}
+                seguro e inclusivo donde hacer{"\n"}
+                amistades, te pedimos que sigas{"\n"}
+                nuestras <Text style={{ fontWeight: 500, textDecorationLine: 'underline' }}>normas</Text> y seas amable.
+              </Text>
+            </View>
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.Button_page5} onPress={handleNext}>
+                <Text style={styles.ButtonText_page4}>
+                  Acepto
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <Button title="Previous" onPress={handlePrevious} />
+        </View>
+      )}
+      {step === 6 && (
+        <View style={styles.column}>
+          <View style={styles.container_page6}>
+            <View style={styles.row}>
+              <View style={styles.circle_page6}>
+                <Icon name="lock"
+                  style={{ fontSize: 40, }}
+                />
+              </View>
+            </View>
+            <View style={styles.row}>
+              <Text style={styles.title_page6}>
+                Avisos de privacidad
+              </Text>
+              <View style={{ width: '100%' }}>
+                <View style={styles.subtitleBox}>
+                  <Text style={styles.subtitle_page6}>
+                    <Text style={{ fontWeight: 600 }}>
+                      ¿Qué va pasar{"\n"}
+                    </Text>
+                    Tu perfil se verá automáticamente en el{"\n"}
+                    modo BFF aquí, así como en nuestra{"\n"}
+                    nueva app Tyndyn For Friends.
+                  </Text>
+                </View>
+                <View style={styles.subtitleBox}>
+                  <Text style={styles.subtitle_page6}>
+                    <Text style={{ fontWeight: 600 }}>
+                      ¿Por qué hacemos esto?{"\n"}
+                    </Text>
+                    Mostramos los perfiles de BFF en{"\n"}
+                    ambas apps para que todo el mundo{"\n"}
+                    pueda conecer a más posibles{"\n"}
+                    amistades. Nuestra base jurídica para{"\n"}
+                    ello, según la ley de protección de{"\n"}
+                    datos, son nuestros intereses legítimos.
+                  </Text>
+                </View>
+                <View style={styles.subtitleBox}>
+                  <Text style={styles.subtitle_page6}>
+                    BFF y Tyndyn For Friends son{"\n"}
+                    propriedad de Upsen Consulting Group. Para más{"\n"}
+                    información sobre perfiles{"\n"}
+                    compartidos, <Text style={{ fontWeight: 500, textDecorationLine: 'underline' }}>consulta nuestras Preg...</Text>
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View style={styles.row}>
+              <TouchableOpacity style={styles.Button_page6} onPress={handleNext}>
+                <Text style={styles.ButtonText_page4}>
+                  Entendido
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View >
       )}
     </View >
   );

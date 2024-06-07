@@ -405,7 +405,7 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <TouchableOpacity style={[styles.Button_page6, styles.Button_background_page6]} onPress={() => {
+                <TouchableOpacity style={styles.Button_page6} onPress={() => {
                   // handleSubmit();
                   Hobbies();
                 }}>

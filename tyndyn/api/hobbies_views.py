@@ -1,0 +1,28 @@
+from rest_framework import viewsets
+from .models import UserPreference
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from .serializers import MultipleUserPreferencesSerializer,UserPreferenceSerializer
+from .authenticate import Auth
+from django.db import IntegrityError
+
+class UserPreferenceSaving(APIView):
+    def post(self, request):
+        auth = Auth()
+        user = auth._get_user(request)  # Extract user from the token
+        try:
+            serializer = MultipleUserPreferencesSerializer(data=request.data, context={'user': user.id})
+            if serializer.is_valid():
+                serializer.save(user=user)
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            else:
+                return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except IntegrityError as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class UserPreferenceViewSet(viewsets.ModelViewSet):
+    queryset = UserPreference.objects.all()
+    serializer_class = UserPreferenceSerializer

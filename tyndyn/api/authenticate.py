@@ -1,0 +1,52 @@
+import jwt
+import datetime
+from .models import User
+from django.shortcuts import get_object_or_404
+from rest_framework.response import Response
+from rest_framework import status
+
+class Auth():
+    def authenticate(self,request):
+        try:
+            token = request.COOKIES.get('jwt')
+            if not token:
+                raise ValueError("Refresh token is required")
+            
+            payload = jwt.decode(token, "secret", algorithms=["HS256"])
+            return payload
+        except jwt.ExpiredSignatureError:
+            raise ValueError("Invalid token format")
+        except jwt.ExpiredSignatureError:
+            raise ValueError("JWT token has expired")
+        except (jwt.DecodeError, User.DoesNotExist):
+            raise ValueError("Invalid JWT token")
+        
+    def handle_login_or_register(self,login_method, login_details):
+        user = None
+        if login_method == 'phone_number':
+            user = get_object_or_404(User, phone_number=login_details)
+        elif login_method == 'facebook':
+            user = get_object_or_404(User, facebook_token=login_details)
+        elif login_method == "apple_id":
+            user = get_object_or_404(User, apple_id=login_details)
+        
+        if user is None:
+            return Response({"message": "Authentication failed"}, status=status.HTTP_401_UNAUTHORIZED)
+        else:
+            payload = {
+                "id": user.id,
+                "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=60),
+                "iat": datetime.datetime.utcnow()
+            }
+            jwt_token = jwt.encode(payload, "secret", algorithm="HS256")
+            response_data = {"message": "Login successful"}
+            response = Response(response_data, status=status.HTTP_201_CREATED)
+            response.set_cookie(key='jwt', value=jwt_token, httponly=True)
+            return response
+    def _get_user(self, request):
+        try:
+            payload = self.authenticate(request)
+            user_id = payload["id"]
+            return User.objects.get(pk=user_id)
+        except ValueError as e:
+            return None
