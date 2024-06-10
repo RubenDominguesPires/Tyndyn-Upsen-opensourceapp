@@ -11,10 +11,8 @@ class UserPreferenceSaving(APIView):
     def post(self, request):
         auth = Auth()
         user = auth._get_user(request)  # Extract user from the token
-        data = {'preferences': request.data.get('preferences', [])}  # Extract preferences list from request
-
         try:
-            serializer = MultipleUserPreferencesSerializer(data=data, context={'user': user})
+            serializer = MultipleUserPreferencesSerializer(data=request.data, context={'user': user})
             if serializer.is_valid():
                 user_preferences = serializer.save()
                 return Response({'user_preferences': [up.id for up in user_preferences]}, status=status.HTTP_200_OK)
