@@ -39,11 +39,15 @@ class MultipleUserPreferencesSerializer(serializers.Serializer):
     preferences = serializers.ListField(child=serializers.PrimaryKeyRelatedField(queryset=Item.objects.all()))
 
     def create(self, validated_data):
-        user_id = self.context['user']
-        user = User.objects.get(id = user_id)
+        user = self.context['user']
+        preferences = validated_data['preferences']
         user_preferences = []
-        for preference_pk in validated_data['preferences']:
-            print(user,user_id)
-            user_preference, _ = UserPreference.objects.update_or_create(user=user, preference=preference_pk)
+
+        for preference in preferences:
+            user_preference, created = UserPreference.objects.get_or_create(
+                user=user, preference=preference
+            )
+            print(created)
             user_preferences.append(user_preference)
+
         return user_preferences
