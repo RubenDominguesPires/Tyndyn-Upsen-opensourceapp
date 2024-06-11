@@ -9,13 +9,13 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@react-native-picker/picker": "^2.7.6",
+    "@react-native-picker/picker": "^2.7.5",
     "@react-navigation/native": "^6.1.17",
     "@react-navigation/stack": "^6.3.29",
     "@rneui/themed": "^4.0.0-rc.8",
-    "expo": "~51.0.9",
+    "expo": "~51.0.12",
     "react": "18.2.0",
-    "react-native": "0.74.1",
+    "react-native": "^0.74.2",
     "react-native-gesture-handler": "^2.16.2",
     "react-native-modal-datetime-picker": "^17.1.0",
     "react-native-modal-selector": "^2.1.2",

@@ -65,7 +65,40 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'white',
   },
-  // Page 2 styles ------------------------------------------------------------------------
+  // PAGE 3 --------------------------------------------------------------------------------
+  title3: {
+    marginTop: 10,
+    marginBottom: 15,
+    fontSize: 37,
+    fontWeight: '500',
+  },
+  subtitle3: {
+    fontSize: 17,
+    marginRight: 15,
+  },
+  PhotoBox: {
+    flex: 1,
+    marginTop: 30,
+    flexDirection: 'row',
+  },
+  Image_column1: {
+    width: '50%',
+    flexDirection: 'column',
+  },
+  Image_column2: {
+    width: '50%',
+    flexDirection: 'column',
+  },
+  ImageSquare: {
+    width: '95%',
+    height: 140,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
+  },
+
+  // Page 4 styles ------------------------------------------------------------------------
   dateContainer: {
     flex: 1,
     flexDirection: 'row',
@@ -127,7 +160,7 @@ const styles = StyleSheet.create({
     width: 79,
   },
 
-  // PAGE 3 ------------------------------------------------------------------------
+  // PAGE 5 ------------------------------------------------------------------------
   GenderContainer: {
     flex: 1,
     flexDirection: 'row',
@@ -186,7 +219,7 @@ const styles = StyleSheet.create({
     borderColor: 'white',
   },
 
-  //Page 4------------------------------------------------------------------------
+  //Page 6------------------------------------------------------------------------
 
   Container_page4: {
     flex: 1,
@@ -247,7 +280,7 @@ const styles = StyleSheet.create({
     borderColor: 'white',
   },
 
-  //PAGE 5 -------------------------------------------------------------
+  //PAGE 7 -------------------------------------------------------------
 
   Container_page5: {
     flex: 1,
@@ -318,7 +351,7 @@ const styles = StyleSheet.create({
     color: '#787878',
   },
 
-  //PAGE 6 ---------------------------------------------------------------------------------------------
+  //PAGE 8 ---------------------------------------------------------------------------------------------
 
   Container_page6: {
     flex: 1,
@@ -354,6 +387,11 @@ const styles = StyleSheet.create({
     borderRadius: 50,
   },
   ButtonText_page6: {
+    fontSize: 17,
+    fontWeight: 'bold',
+  },
+  ButtonText_page7: {
+    width: '100%',
     fontSize: 17,
     fontWeight: 'bold',
   },

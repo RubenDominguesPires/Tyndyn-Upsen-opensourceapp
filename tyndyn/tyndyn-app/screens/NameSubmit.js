@@ -84,6 +84,43 @@ const NameSubmit = () => {
       <View style={styles.container}>
         {step === 1 && (
           <View style={styles.column}>
+            <View style={styles.Container_page6}>
+              <View style={styles.row}>
+                <View style={styles.circle6}>
+                  <Icon name="bell"
+                    style={{ fontSize: 40, }}
+                  />
+                </View>
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.title_page6}>
+                  Activa las{"\n"}
+                  notificaciones
+                </Text>
+                <Text style={styles.subtitle_page6}>
+                  Te informaremos de tus matches y{"\n"}
+                  mensajes nuevos.
+                </Text>
+              </View>
+              <View style={styles.row}>
+                <TouchableOpacity style={styles.Button_page6} onPress={handleNext}>
+                  <Text style={styles.ButtonText_page6}>
+                    Permitir notificaciones
+                  </Text>
+                </TouchableOpacity>
+                <View style={{ width: '100%', alignItems: 'center', marginTop: 30 }}>
+                  <TouchableOpacity onPress={handleNext}>
+                    <Text style={styles.ButtonText_page7}>
+                      Ahora no
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </View>
+        )}
+        {step === 2 && (
+          <View style={styles.column}>
             <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title}>¿Cómo te llamas?</Text>
             <Text style={styles.text}>Ten en cuenta que no podrás cambiarlo más adelante.</Text>
@@ -110,7 +147,45 @@ const NameSubmit = () => {
             </View>
           </View>
         )}
-        {step === 2 && (
+        {step === 3 && (
+          <View style={styles.column}>
+            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <View style={styles.row}>
+              <Text style={styles.title3}>
+                Añade tus dos{"\n"}
+                primeras fotos
+              </Text>
+              <Text style={styles.subtitle3}>
+                ¡Y que salgas tú! Ya seas tú con tu{"\n"}
+                mascota, de tapas o en tu rincón{"\n"}
+                favorito🐈🍕🏖️
+              </Text>
+            </View>
+            <View style={styles.row}>
+              <View style={styles.PhotoBox}>
+                <View style={styles.Image_column1}>
+                  <TouchableOpacity>
+                    <View style={styles.ImageSquare}>
+                      <Text style={{ fontSize: 30 }}>
+                        +
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+                <View style={styles.Image_column2}>
+                  <TouchableOpacity>
+                    <View style={styles.ImageSquare}>
+                      <Text style={{ fontSize: 30 }}>
+                        +
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </View>
+        )}
+        {step === 4 && (
           <View style={styles.column}>
             <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title_page2}>¿Cuál es tu fecha de nacimiento?</Text>
@@ -172,7 +247,7 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 3 && (
+        {step === 5 && (
           <View style={styles.column}>
             <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <View style={styles.GenderContainer}>
@@ -248,7 +323,7 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 4 && (
+        {step === 6 && (
           <View style={styles.column}>
             <ProgressBar progress={0.55} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
             <View style={styles.Container_page4}>
@@ -292,7 +367,7 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 5 && (
+        {step === 7 && (
           <View style={styles.column}>
             <ProgressBar progress={0.65} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
             <View style={styles.Container_page5}>
@@ -381,7 +456,7 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 6 && (
+        {step === 8 && (
           <View style={styles.column}>
             <View style={styles.Container_page6}>
               <View style={styles.row}>
