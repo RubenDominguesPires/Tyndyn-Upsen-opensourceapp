@@ -23,7 +23,7 @@ const PhoneLoginScreen = () => {
 
   const sendPhoneNumber = async () => {
     try {
-      const response = await fetch('http://172.16.6.152:8000/api/register/', {
+      const response = await fetch('http://192.168.1.135:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -33,8 +33,8 @@ const PhoneLoginScreen = () => {
       console.log("Calling The api " + formattedValue);
       const data = await response.json();
       if (response.status == 201) {
-        // navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
-        // console.log('Name Working');//<----- pires 
+        navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
+        console.log('Name Working');//<----- pires 
       } else {
         throw new Error(data.message || "Failed to save phone number");
       }

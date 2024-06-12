@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   },
   PhotoBox: {
     flex: 1,
-    marginTop: 30,
+    marginTop: 10,
     flexDirection: 'row',
   },
   Image_column1: {
@@ -92,6 +92,31 @@ const styles = StyleSheet.create({
   ImageSquare: {
     width: '95%',
     height: 140,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
+  },
+  PhotoBox2: {
+    flex: 1,
+    marginTop: 10,
+    flexDirection: 'row',
+  },
+  Image_column1_page2: {
+    width: '33%',
+    flexDirection: 'column',
+  },
+  Image_column2_page2: {
+    width: '33%',
+    flexDirection: 'column',
+  },
+  Image_column3_page2: {
+    width: '33%',
+    flexDirection: 'column',
+  },
+  ImageSquare2: {
+    width: '90%',
+    height: 90,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',

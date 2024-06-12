@@ -50,6 +50,12 @@ const styles = StyleSheet.create({
   HobbieContainer: {
     width: '100%',
   },
+  selectedHobbie: {
+    borderWidth: 1,
+    backgroundColor: 'white',
+    borderColor: 'black',
+    opacity: 1,
+  },
   row_Hobbies_Box: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -65,15 +71,16 @@ const styles = StyleSheet.create({
   row_Hobbie_content: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    width: '93%',
+    width: '94%',
   },
 
   HobbieSelect: {
     padding: 10,
     borderRadius: 20,
     marginBottom: 5,
-    marginRight: 5,
+    marginRight: 7,
     backgroundColor: 'white',
+    opacity: 0.5,
   },
   submit: {
     width: '100%',

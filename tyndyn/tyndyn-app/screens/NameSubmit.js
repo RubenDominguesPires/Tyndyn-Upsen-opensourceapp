@@ -8,7 +8,6 @@ import { useNavigation } from '@react-navigation/native'; // Importação do hoo
 
 const NameSubmit = () => {
 
-  //PAGE 1/2
   const [name, setName] = useState('');
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
@@ -16,21 +15,17 @@ const NameSubmit = () => {
   const [step, setStep] = useState(1);
   const [isFocused, setIsFocused] = useState(false);
 
-  //PAGE 3
   const [check1, setCheck1] = useState(false);
   const [check2, setCheck2] = useState(false);
   const [check3, setCheck3] = useState(false);
 
-  //PAGE 4
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
-  //PAGE 5
   const [check4, setCheck4] = useState(false);
   const [check5, setCheck5] = useState(false);
   const [check6, setCheck6] = useState(false);
 
-  //PAGE 6
   const navigation = useNavigation(); // Obtém o objeto de navegação
   const Hobbies = () => {
     navigation.navigate('HobbieScreen'); // Redireciona para a tela PhoneLogin
@@ -54,7 +49,7 @@ const NameSubmit = () => {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/profile/', {
+      const response = await fetch('http://192.168.1.135:8000/api/profile/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -71,10 +66,8 @@ const NameSubmit = () => {
       const data = await response.json();
 
       console.log("Profile submitted successfully:", data);
-      // Add logic here for what to do after successful submission
     } catch (error) {
       console.error("Error submitting profile:", error);
-      // Add logic here for error handling
     }
   };
 
@@ -121,7 +114,7 @@ const NameSubmit = () => {
         )}
         {step === 2 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <ProgressBar progress={0.15} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title}>¿Cómo te llamas?</Text>
             <Text style={styles.text}>Ten en cuenta que no podrás cambiarlo más adelante.</Text>
             <Text style={{ marginLeft: 8 }}>Nombre</Text>
@@ -149,13 +142,13 @@ const NameSubmit = () => {
         )}
         {step === 3 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <ProgressBar progress={0.25} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <View style={styles.row}>
               <Text style={styles.title3}>
                 Añade tus dos{"\n"}
                 primeras fotos
               </Text>
-              <Text style={styles.subtitle3}>
+              <Text style={[styles.subtitle3, { marginBottom: 10 }]}>
                 ¡Y que salgas tú! Ya seas tú con tu{"\n"}
                 mascota, de tapas o en tu rincón{"\n"}
                 favorito🐈🍕🏖️
@@ -183,11 +176,111 @@ const NameSubmit = () => {
                 </View>
               </View>
             </View>
+            <View style={styles.row}>
+              <View style={[styles.submission_container4, { marginTop: 130 }]}>
+                <TouchableOpacity onPress={handleNext} >
+                  <View style={styles.circle}>
+                    <Icon name="check" />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         )}
         {step === 4 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <ProgressBar progress={0.35} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <View style={styles.row}>
+              <Text style={styles.title3}>
+                Añade más fotos
+              </Text>
+              <Text style={[styles.subtitle3, { marginBottom: 40 }]}>
+                Los perfiles con más de 3 fotos{"\n"}
+                tienen un 43% más de{"\n"}
+                probabilidades de hacer match.{"\n"}
+                Puedes cambiarlas más adelante.
+              </Text>
+            </View>
+            <View style={styles.row}>
+              <View style={styles.row}>
+                <View style={styles.PhotoBox2}>
+                  <View style={styles.Image_column1_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.Image_column2_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.Image_column2_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+              <View style={styles.row}>
+                <View style={styles.PhotoBox2}>
+                  <View style={styles.Image_column1_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.Image_column2_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.Image_column2_page2}>
+                    <TouchableOpacity>
+                      <View style={styles.ImageSquare2}>
+                        <Text style={{ fontSize: 30 }}>
+                          +
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+              <View style={styles.row}>
+              </View>
+            </View>
+            <View style={styles.row}>
+              <View style={[styles.submission_container4, { marginTop: 100 }]}>
+                <TouchableOpacity onPress={handleNext} >
+                  <View style={styles.circle}>
+                    <Icon name="check" />
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        )}
+        {step === 5 && (
+          <View style={styles.column}>
+            <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title_page2}>¿Cuál es tu fecha de nacimiento?</Text>
             <View style={styles.row}>
               <View style={styles.column}>
@@ -247,9 +340,9 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 5 && (
+        {step === 6 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+            <ProgressBar progress={0.65} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <View style={styles.GenderContainer}>
               <View style={styles.row}>
                 <Text style={styles.title_page3}>¿Cuál es tu identidad de género?</Text>
@@ -261,48 +354,50 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Mujer"
-                    checked={check1}
-                    onPress={() => setCheck1(!check1)}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                  />
+                <View style={styles.row}>
+                  <View style={styles.Box}>
+                    <CheckBox
+                      center
+                      iconRight
+                      title="Mujer"
+                      checked={check1}
+                      onPress={() => setCheck1(!check1)}
+                      containerStyle={styles.CheckBox}
+                      checkedColor="black"   // Define a cor do ícone quando está marcado
+                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                      textStyle={styles.CheckBoxText}
+                    />
+                  </View>
                 </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="Hombre"
-                    checked={check2}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck2(!check2)}
-                  />
+                <View style={styles.row}>
+                  <View style={styles.Box}>
+                    <CheckBox
+                      center
+                      iconRight
+                      title="Hombre"
+                      checked={check2}
+                      containerStyle={styles.CheckBox}
+                      checkedColor="black"   // Define a cor do ícone quando está marcado
+                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                      textStyle={styles.CheckBoxText}
+                      onPress={() => setCheck2(!check2)}
+                    />
+                  </View>
                 </View>
-              </View>
-              <View style={styles.row}>
-                <View style={styles.Box}>
-                  <CheckBox
-                    center
-                    iconRight
-                    title="No binario"
-                    checked={check3}
-                    containerStyle={styles.CheckBox}
-                    checkedColor="black"   // Define a cor do ícone quando está marcado
-                    uncheckedColor="black" // Define a cor do ícone quando está desmarcado
-                    textStyle={styles.CheckBoxText}
-                    onPress={() => setCheck3(!check3)}
-                  />
+                <View style={styles.row}>
+                  <View style={styles.Box}>
+                    <CheckBox
+                      center
+                      iconRight
+                      title="No binario"
+                      checked={check3}
+                      containerStyle={styles.CheckBox}
+                      checkedColor="black"   // Define a cor do ícone quando está marcado
+                      uncheckedColor="black" // Define a cor do ícone quando está desmarcado
+                      textStyle={styles.CheckBoxText}
+                      onPress={() => setCheck3(!check3)}
+                    />
+                  </View>
                 </View>
               </View>
               <View style={styles.row}>
@@ -323,9 +418,9 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 6 && (
+        {step === 7 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.55} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.75} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
             <View style={styles.Container_page4}>
               <View style={styles.row}>
                 <Text style={styles.title_page4}>¿Quieres mostrar tu género en tu perfil?</Text>
@@ -367,9 +462,9 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 7 && (
+        {step === 8 && (
           <View style={styles.column}>
-            <ProgressBar progress={0.65} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
+            <ProgressBar progress={0.90} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20 }} />
             <View style={styles.Container_page5}>
               <View style={styles.row}>
                 <Text style={styles.title_page5}>Escoge un modo</Text>
@@ -456,7 +551,7 @@ const NameSubmit = () => {
             <Button title="Previous" onPress={handlePrevious} />
           </View>
         )}
-        {step === 8 && (
+        {step === 9 && (
           <View style={styles.column}>
             <View style={styles.Container_page6}>
               <View style={styles.row}>
@@ -481,7 +576,7 @@ const NameSubmit = () => {
               </View>
               <View style={styles.row}>
                 <TouchableOpacity style={styles.Button_page6} onPress={() => {
-                  // handleSubmit();
+                  //handleSubmit();
                   Hobbies();
                 }}>
                   <Text style={styles.ButtonText_page6}>
