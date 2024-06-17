@@ -17,6 +17,8 @@ const Hobbies = () => {
       setSelectedHobbies([...selectedHobbies, hobby]);
     }
   };
+  console.log(selectedHobbies);
+
   const toggleHobby_page2 = (hobby_page2) => {
     if (selectedHobbies_page2.includes(hobby_page2)) {
       setSelectedHobbies_page2(selectedHobbies_page2.filter(item => item !== hobby_page2));
@@ -24,6 +26,7 @@ const Hobbies = () => {
       setSelectedHobbies_page2([...selectedHobbies_page2, hobby_page2]);
     }
   };
+  console.log(selectedHobbies_page2);
 
   //PAGE 1
   const [isEnabled, setIsEnabled] = useState(false);
@@ -78,6 +81,320 @@ const Hobbies = () => {
     <View style={styles.container}>
       {step === 1 && (
         <View style={styles.column}>
+          <ProgressBar progress={0.60} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
+          <ScrollView>
+            <View style={styles.container2}>
+              <View style={styles.row}>
+                <Text style={styles.title}>
+                  Tus intereses
+                </Text>
+                <Text style={styles.subtitle}>
+                  Elige <Text style={{ fontWeight: '600' }}>hast 5</Text> para hacer amistades con{"\n"}
+                  <Text style={{ fontWeight: '600' }}>intereses en común. </Text>
+                  <Text>
+                    Aparecerán en tu{"\n"}
+                    perfil.
+                  </Text>
+                </Text>
+              </View>
+            </View>
+            <View style={styles.row}>
+              <View style={styles.HobbieContainer}>
+                <View style={styles.row_Hobbies_Box /*VIAJES*/}>
+                  <View style={styles.row_Hobbie_title}>
+                    <Text style={styles.title2}>
+                      Mi gusta...
+                    </Text>
+                  </View>
+                  <View style={styles.row_Hobbie_content}>
+                    {/* CONTEUDO */}
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Playa') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Playa')}
+                    >
+                      <Text>
+                        🏖️ Playa
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Acampada') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Acampada')}
+                    >
+                      <Text>
+                        🏕️ Acampada
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Turismo_de_luxo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Turismo_de_luxo')}
+                    >
+                      <Text>
+                        💵 Turismo de luxo
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Turismo_de_luxo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Turismo_de_luxo')}
+                    >
+                      <Text>
+                        👨‍👩‍👧‍👧 Grupo
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Turismo_mochilero') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Turismo_mochilero')}
+                    >
+                      <Text>
+                        🎒 Turismo mochilero
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Viajes_por_carretera') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Viajes_por_carretera')}
+                    >
+                      <Text>
+                        🛣️ Viajes por carretera
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Viajes_urbanas') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Viajes_urbanas')}
+                    >
+                      <Text>
+                        🌆 Viajes urbanas
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Escapadas_al_campo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Escapadas_al_campo')}
+                    >
+                      <Text>
+                        🏠 Escapadas al campo
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Pesca') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Pesca')}
+                    >
+                      <Text>
+                        🎣 Pesca
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View style={styles.row_Hobbies_Box /*¿Cómo te gusta viajar?*/}>
+                  <View style={styles.row_Hobbie_title}>
+                    <Text style={styles.title2}>
+                      ¿Cómo te gusta viajar?
+                    </Text>
+                  </View>
+                  <View style={styles.row_Hobbie_content}>
+                    {/* CONTEUDO */}
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Avión') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Avión')}
+                    >
+                      <Text>
+                        ✈️ Avión
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Barco') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Barco')}
+                    >
+                      <Text>
+                        🚢 Barco
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Tren') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Tren')}
+                    >
+                      <Text>
+                        🚆 Tren
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Autobús') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Autobús')}
+                    >
+                      <Text>
+                        🚌 Autobús
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Coche') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Coche')}
+                    >
+                      <Text>
+                        🚗 Coche
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ferry') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Ferry')}
+                    >
+                      <Text>
+                        🚅 Ferry
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Crucero') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Crucero')}
+                    >
+                      <Text>
+                        🛳️ Crucero
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View style={styles.row_Hobbies_Box /*¿A dónde viajaste?*/}>
+                  <View style={styles.row_Hobbie_title}>
+                    <Text style={styles.title2}>
+                      ¿A dónde viajaste?
+                    </Text>
+                  </View>
+                  <View style={styles.row_Hobbie_content}>
+                    {/* CONTEUDO */}
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 África
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 América del Norte
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 América del Sul
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Asia
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Europa
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Oceanía
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Antártida
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View style={styles.row_Hobbies_Box /*¿A dónde quieres viajar?*/}>
+                  <View style={styles.row_Hobbie_title}>
+                    <Text style={styles.title2}>
+                      ¿A dónde quieres viajar?
+                    </Text>
+                  </View>
+                  <View style={styles.row_Hobbie_content}>
+                    {/* CONTEUDO */}
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 África
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 América del Norte
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 América del Sul
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Asia
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Europa
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Oceanía
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.HobbieSelect, styles.selectedHobbie]}
+                    >
+                      <Text>
+                        🌍 Antártida
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </ScrollView>
+          <View style={styles.row}>
+            <View style={styles.submit}>
+              <View style={[styles.column_submit, styles.column_submit1]}>
+                <TouchableOpacity onPress={handleNext}>
+                  <Text>Omitir</Text>
+                </TouchableOpacity>
+              </View>
+              <View style={[styles.column_submit, styles.column_submit2]}>
+                <Text style={{ fontSize: 17 }}>
+                  {selectedHobbies_page2.length}/5 seleccionados
+                </Text>
+              </View>
+              <View style={[styles.column_submit, styles.column_submit3]}>
+                <TouchableOpacity onPress={handleNext}>
+                  <View style={[styles.circle]}>
+                    <Icon name="check" />
+                  </View>
+                </TouchableOpacity>
+              </View>
+              <Button title="Previous" onPress={handlePrevious} />
+            </View>
+          </View>
+        </View>
+      )}
+      {step === 2 && (
+        <View style={styles.column}>
           <ProgressBar progress={0.30} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
           <ScrollView>
             <View style={styles.container2}>
@@ -105,48 +422,6 @@ const Hobbies = () => {
             </View>
             <View style={styles.row}>
               <View style={styles.HobbieContainer}>
-                <View style={styles.row_Hobbies_Box /*VIAJES*/}>
-                  <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      Viajes
-                    </Text>
-                  </View>
-                  <View style={styles.row_Hobbie_content}>
-                    {/* CONTEUDO */}
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Recién_llegada') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Recién_llegada')}
-                    >
-                      <Text>
-                        👋 Recién llegada
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Vivo_en_el_extranjero') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Vivo_en_el_extranjero')}
-                    >
-                      <Text>
-                        🌎 Vivo en el extranjero
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('He_cambiado_de_país') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('He_cambiado_de_país')}
-                    >
-                      <Text>
-                        🌎 He cambiado de país
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Viajando') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Viajando')}
-                    >
-                      <Text>
-                        🌎 Viajando
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
                 <View style={styles.row_Hobbies_Box /*ESTUDIOS*/}>
                   <View style={styles.row_Hobbie_title}>
                     <Text style={styles.title2}>
@@ -295,64 +570,6 @@ const Hobbies = () => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View style={styles.row_Hobbies_Box /*CASA y HOGAR*/}>
-                  <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      Casa y hogar
-                    </Text>
-                  </View>
-                  <View style={styles.row_Hobbie_content}>
-                    {/* CONTEUDO */}
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Comparto_casa') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Comparto_casa')}
-                    >
-                      <Text>
-                        🏠 Comparto casa
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Echando_raíces') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Echando_raíces')}
-                    >
-                      <Text>
-                        🏠 Echando raíces
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Comprando_una_casa') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Comprando_una_casa')}
-                    >
-                      <Text>
-                        🏠 Comprando una casa
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Me_estreno_como_proprietaria') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Me_estreno_como_proprietaria')}
-                    >
-                      <Text>
-                        🔑 Me estreno como proprietaria
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Vivo_con_mi_familia') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Vivo_con_mi_familia')}
-                    >
-                      <Text>
-                        🏠 Vivo con mi familia
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Vivo_con_mi_pareja') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Vivo_con_mi_pareja')}
-                    >
-                      <Text>
-                        🏠 Vivo con mi pareja
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
                 <View style={styles.row_Hobbies_Box /*LGBTQIA+*/}>
                   <View style={styles.row_Hobbie_title}>
                     <Text style={styles.title2}>
@@ -399,80 +616,6 @@ const Hobbies = () => {
                     >
                       <Text>
                         🏳️‍🌈 En cuestionamiento
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-                <View style={styles.row_Hobbies_Box /*VIDA FAMILIAR*/}>
-                  <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      Vida familiar
-                    </Text>
-                  </View>
-                  <View style={styles.row_Hobbie_content}>
-                    {/* CONTEUDO */}
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Gestando') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Gestando')}
-                    >
-                      <Text>
-                        💖 Gestando
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Madre_reciente') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Madre_reciente')}
-                    >
-                      <Text>
-                        💖 Madre reciente
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Con_hijos_pequeños') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Con_hijos_pequeños')}
-                    >
-                      <Text>
-                        💖 Con hijos pequeños
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Con_hijos_adolescentes') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Con_hijos_adolescentes')}
-                    >
-                      <Text>
-                        💖 Con hijos adolescentes
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Nido_vacío') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Nido_vacío')}
-                    >
-                      <Text>
-                        💖 Nido vacío
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('Quiero_formar_una_familia') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('Quiero_formar_una_familia')}
-                    >
-                      <Text>
-                        💖 Quiero formar una familia
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('En_tratamiento_de_fertilidad') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('En_tratamiento_de_fertilidad')}
-                    >
-                      <Text>
-                        💖 En tratamiento de fertilidad
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies.includes('En_processo_de_adopción') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby('En_processo_de_adopción')}
-                    >
-                      <Text>
-                        💖 En processo de adopción
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -577,7 +720,7 @@ const Hobbies = () => {
           </View>
         </View>
       )}
-      {step === 2 && (
+      {step === 3 && (
         <View style={styles.column}>
           <ProgressBar progress={0.60} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
           <ScrollView>
@@ -1082,10 +1225,10 @@ const Hobbies = () => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View style={styles.row_Hobbies_Box /*ACTIVISMO SOCIAL y ALIANZAS*/}>
+                <View style={styles.row_Hobbies_Box /*ACTIVISMO SOCIALS*/}>
                   <View style={styles.row_Hobbie_title}>
                     <Text style={styles.title2}>
-                      Activismo social y alianzas
+                      Activismo social
                     </Text>
                   </View>
                   <View style={styles.row_Hobbie_content}>
@@ -1155,6 +1298,14 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ecoturismo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Ecoturismo')}
+                    >
+                      <Text>
+                        ♻️ Ecoturismo
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
                       style={[styles.HobbieSelect, selectedHobbies_page2.includes('Sostenibilididad') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Sostenibilididad')}
                     >
@@ -1206,10 +1357,10 @@ const Hobbies = () => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View style={styles.row_Hobbies_Box /*QUEDARSE EN CASA*/}>
+                <View style={styles.row_Hobbies_Box /*MI GUSTA*/}>
                   <View style={styles.row_Hobbie_title}>
                     <Text style={styles.title2}>
-                      Quedarse en casa
+                      Mi gusta
                     </Text>
                   </View>
                   <View style={styles.row_Hobbie_content}>
@@ -1268,72 +1419,6 @@ const Hobbies = () => {
                     >
                       <Text>
                         📚 Leer
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-                <View style={styles.row_Hobbies_Box /*VIAJES*/}>
-                  <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      Viajes
-                    </Text>
-                  </View>
-                  <View style={styles.row_Hobbie_content}>
-                    {/* CONTEUDO */}
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Playa') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Playa')}
-                    >
-                      <Text>
-                        🏖️ Playa
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Acampada') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Acampada')}
-                    >
-                      <Text>
-                        🏕️ Acampada
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Turismo_mochilero') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Turismo_mochilero')}
-                    >
-                      <Text>
-                        🎒 Turismo mochilero
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Viajes_por_carretera') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Viajes_por_carretera')}
-                    >
-                      <Text>
-                        🛣️ Viajes por carretera
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Viajes_urbanas') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Viajes_urbanas')}
-                    >
-                      <Text>
-                        🌆 Viajes urbanas
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Escapadas_al_campo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Escapadas_al_campo')}
-                    >
-                      <Text>
-                        🏠 Escapadas al campo
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Pesca') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Pesca')}
-                    >
-                      <Text>
-                        🎣 Pesca
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -1513,7 +1598,7 @@ const Hobbies = () => {
           </View>
         </View>
       )}
-      {step === 3 && (
+      {step === 4 && (
         <View>
           <ProgressBar progress={0.90} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
           <View style={styles.column_page3}>
@@ -1646,7 +1731,7 @@ const Hobbies = () => {
           </View>
         </View>
       )}
-      {step === 4 && (
+      {step === 5 && (
         <View style={styles.column}>
           <View style={styles.container_page4}>
             <View style={styles.row}>
@@ -1678,7 +1763,7 @@ const Hobbies = () => {
           <Button title="Previous" onPress={handlePrevious} />
         </View>
       )}
-      {step === 5 && (
+      {step === 6 && (
         <View style={styles.column}>
           <View style={styles.container_page5}>
             <View style={styles.row}>
@@ -1712,7 +1797,7 @@ const Hobbies = () => {
           <Button title="Previous" onPress={handlePrevious} />
         </View>
       )}
-      {step === 6 && (
+      {step === 7 && (
         <View style={styles.column}>
           <View style={styles.container_page6}>
             <View style={styles.row}>

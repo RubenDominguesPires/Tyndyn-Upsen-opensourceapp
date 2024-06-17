@@ -1,9 +1,9 @@
 from rest_framework import viewsets
-from .models import User,UserPreference
+from .models import User
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import User_info,UserLoginSerializer,ProfileSavingSerializer,UserPreferenceSerializer
+from .serializers import User_info,UserLoginSerializer,ProfileSavingSerializer
 from .authenticate import Auth
 
 class LoginView(APIView):

@@ -8,7 +8,7 @@ from .authenticate import Auth
 from django.db import IntegrityError
 
 class UserPreferenceSaving(APIView):
-    def list(self, request):
+    def get(self, request):
         auth = Auth()
         user = auth._get_user(request)
         user_preferences = UserPreference.objects.filter(user=user)

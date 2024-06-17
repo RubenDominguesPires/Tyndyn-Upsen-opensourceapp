@@ -7,7 +7,7 @@ from .views import UserLogout
 # Define the router for the UserViewSet
 router = DefaultRouter()
 router.register(r'users', UserViewSet)
-router.register(r'user_preferences', UserPreferenceViewSet, basename='user-preferences')
+router.register(r'users_preferences', UserPreferenceViewSet, basename='user-preferences')
 
 
 # Define URL patterns
@@ -17,5 +17,5 @@ urlpatterns = [
     path("login/",LoginView.as_view(),name = "Login"),
     path("profile/",ProfileView.as_view(),name="Profile"),
     path("logout/",UserLogout.as_view(),name="logout"),
-    path("save_preference/",UserPreferenceSaving.as_view(),name="preference")
+    path("preference/",UserPreferenceSaving.as_view(),name="preference")
 ]
