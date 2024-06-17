@@ -17,7 +17,6 @@ class UserPreferenceSaving(APIView):
     def post(self, request):
         auth = Auth()
         user = auth._get_user(request) 
-        print(request.data) # Extract user from the token
         try:
             serializer = MultipleUserPreferencesSerializer(data=request.data, context={'user': user})
             if serializer.is_valid():
@@ -30,6 +29,6 @@ class UserPreferenceSaving(APIView):
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-class UserPreferenceViewSet(viewsets.ModelViewSet):
+class UserPreferenceViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = UserPreference.objects.all()
     serializer_class = UserPreferenceSerializer

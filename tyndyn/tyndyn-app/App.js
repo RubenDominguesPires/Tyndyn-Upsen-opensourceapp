@@ -7,6 +7,8 @@ import FacebookLoginScreen from './screens/FaceBook-Login-Screen';
 import PhoneLogginScreen from './screens/Phone-Login-Screen';
 import NameSubmit from './screens/NameSubmit';
 import Hobbies from './screens/Hobbies-Screen';
+import Country from './screens/Country-Screen-Visited';
+import WishToVisitScreen from './screens/Country-Screen-noVisited';
 
 const Stack = createStackNavigator();
 
@@ -77,6 +79,24 @@ const App = () => {
           component={Hobbies}
           options={{
             title: 'Hobbies',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
+        <Stack.Screen
+          name="CountryScreen"
+          component={Country}
+          options={{
+            title: 'Country',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
+        <Stack.Screen
+          name="WishToVisitScreen"
+          component={WishToVisitScreen}
+          options={{
+            title: 'Country',
             headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
             headerTintColor: 'white', // cor do texto na barra de navegação
           }}

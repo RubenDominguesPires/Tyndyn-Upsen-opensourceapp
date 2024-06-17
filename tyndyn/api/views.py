@@ -64,6 +64,6 @@ class UserLogout(APIView):
         }
         return response
 
-class UserViewSet(viewsets.ModelViewSet):
+class UserViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = User.objects.all()
     serializer_class = User_info

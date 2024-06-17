@@ -32,10 +32,13 @@ class User(AbstractUser):
     groups = models.ManyToManyField('auth.Group', related_name='+')
     user_permissions = models.ManyToManyField('auth.Permission', related_name='+')
 
-class user_countries(models.Model):
+class UserCountries(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE)
-    has_been = models.JSONField(default=list)
-    want_to_go = models.JSONField(default=list)
+    has_been = models.JSONField(default=list,blank=True,null=True)
+    want_to_go = models.JSONField(default=list,blank=True,null=True)
+
+    def __str__(self):
+        return f"{self.user} - Countries"  if f"{self.user}" else 'No Name'
 
 class Categories(models.Model):
     name = models.CharField(max_length=100)

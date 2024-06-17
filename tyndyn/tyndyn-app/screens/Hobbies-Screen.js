@@ -1,12 +1,15 @@
-import React, { startTransition, useState } from "react";
-import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Switch, ScrollView } from "react-native";
+import React, { useState } from "react";
+import { View, Text, Button, TouchableOpacity, Switch, ScrollView } from "react-native";
 import styles from './screenStyles/Hobbies-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
 
 const Hobbies = () => {
 
+  const navigation = useNavigation();
   const [selectedHobbies, setSelectedHobbies] = useState([]);
   const [selectedHobbies_page2, setSelectedHobbies_page2] = useState([]);
 
@@ -28,6 +31,23 @@ const Hobbies = () => {
   };
   console.log(selectedHobbies_page2);
 
+  //SAVE O CONTINENTE
+  const saveAndNavigate = async (continent) => {
+    try {
+      await AsyncStorage.setItem('continent', continent);
+      navigation.navigate('CountryScreen', { continent });
+    } catch (error) {
+      console.error('Erro ao salvar o continente:', error);
+    }
+  };
+  const saveAndNavigate2 = async (continent) => {
+    try {
+      await AsyncStorage.setItem('continent', continent);
+      navigation.navigate('WishToVisitScreen', { continent });
+    } catch (error) {
+      console.error('Erro ao salvar o continente:', error);
+    }
+  };
   //PAGE 1
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
@@ -248,121 +268,92 @@ const Hobbies = () => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View style={styles.row_Hobbies_Box /*¿A dónde viajaste?*/}>
+                <View style={styles.row_Hobbies_Box /* ¿A dónde viajaste? */}>
                   <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      ¿A dónde viajaste?
-                    </Text>
+                    <Text style={styles.title2}>¿A dónde viajaste?</Text>
                   </View>
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('África', 'visited')}
                     >
-                      <Text>
-                        🌍 África
-                      </Text>
+                      <Text>🌍 África</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('Europa', 'visited')}
                     >
-                      <Text>
-                        🌍 América del Norte
-                      </Text>
+                      <Text>🌍 Europa</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('Asia', 'visited')}
                     >
-                      <Text>
-                        🌍 América del Sul
-                      </Text>
+                      <Text>🌏 Asia</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('América del Norte', 'visited')}
                     >
-                      <Text>
-                        🌍 Asia
-                      </Text>
+                      <Text>🌎 América del Norte</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('América del Sur', 'visited')}
                     >
-                      <Text>
-                        🌍 Europa
-                      </Text>
+                      <Text>🌎 América del Sur</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate('Oceanía', 'visited')}
                     >
-                      <Text>
-                        🌍 Oceanía
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, styles.selectedHobbie]}
-                    >
-                      <Text>
-                        🌍 Antártida
-                      </Text>
+                      <Text>🌏 Oceanía</Text>
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View style={styles.row_Hobbies_Box /*¿A dónde quieres viajar?*/}>
+
+                <View style={styles.row_Hobbies_Box /* ¿A dónde quieres viajar? */}>
                   <View style={styles.row_Hobbie_title}>
-                    <Text style={styles.title2}>
-                      ¿A dónde quieres viajar?
-                    </Text>
+                    <Text style={styles.title2}>¿A dónde quieres viajar?</Text>
                   </View>
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('África', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 África
-                      </Text>
+                      <Text>🌍 África</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('Europa', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 América del Norte
-                      </Text>
+                      <Text>🌍 Europa</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('Asia', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 América del Sul
-                      </Text>
+                      <Text>🌏 Asia</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('América del Norte', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 Asia
-                      </Text>
+                      <Text>🌎 América del Norte</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('América del Sur', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 Europa
-                      </Text>
+                      <Text>🌎 América del Sur</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.HobbieSelect, styles.selectedHobbie]}
+                      onPress={() => saveAndNavigate2('Oceanía', 'wantToVisit')}
                     >
-                      <Text>
-                        🌍 Oceanía
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={[styles.HobbieSelect, styles.selectedHobbie]}
-                    >
-                      <Text>
-                        🌍 Antártida
-                      </Text>
+                      <Text>🌏 Oceanía</Text>
                     </TouchableOpacity>
                   </View>
                 </View>

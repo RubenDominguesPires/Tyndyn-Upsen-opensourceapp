@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User , UserPreference,Item
+from .models import User , UserPreference,Item,UserCountries
 
 class ItemByNameField(serializers.RelatedField):
     def to_internal_value(self, data):
@@ -26,7 +26,6 @@ class UserLoginSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id',"phone_number","facebook_token","apple_id"]
-
 
 class ProfileSavingSerializer(serializers.ModelSerializer):
     class Meta:
@@ -61,3 +60,33 @@ class MultipleUserPreferencesSerializer(serializers.Serializer):
             user_preferences.append(user_preference)
 
         return user_preferences
+
+class UserCountriesSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserCountries
+        fields = ["user", "has_been", "want_to_go"]
+
+    def create(self, validated_data):
+        user = validated_data.get('user')
+        has_been = validated_data.get('has_been', [])
+        want_to_go = validated_data.get('want_to_go', [])
+
+        user_countries, created = UserCountries.objects.get_or_create(user=user)
+
+        # Extend the existing has_been list
+        user_countries.has_been = list(set(user_countries.has_been + has_been))
+        user_countries.want_to_go = list(set(user_countries.want_to_go + want_to_go))
+        
+        user_countries.save()
+        return user_countries
+
+    def update(self, instance, validated_data):
+        has_been = validated_data.get('has_been', [])
+        want_to_go = validated_data.get('want_to_go', [])
+
+        # Extend the existing has_been list
+        instance.has_been = list(set(instance.has_been + has_been))
+        instance.want_to_go = list(set(instance.want_to_go + want_to_go))
+        
+        instance.save()
+        return instance
