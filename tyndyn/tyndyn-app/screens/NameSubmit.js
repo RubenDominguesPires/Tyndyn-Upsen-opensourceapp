@@ -1,10 +1,11 @@
-import React, { startTransition, useState } from "react";
-import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Switch } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, TextInput, Button, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Switch, Alert, Image } from "react-native";
 import styles from './screenStyles/NameSubmit-Style';
 import { ProgressBar } from 'react-native-paper';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
+import * as ImagePicker from "expo-image-picker";
 
 const NameSubmit = () => {
 
@@ -14,6 +15,46 @@ const NameSubmit = () => {
   const [year, setYear] = useState('');
   const [step, setStep] = useState(1);
   const [isFocused, setIsFocused] = useState(false);
+
+  //IMAGE SAVING (i think xD)
+  const [file, setFile] = useState(null, null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (status !== "granted") {
+        Alert.alert(
+          "Permission Denied",
+          "Sorry, we need camera roll permission to upload images."
+        );
+      }
+    })();
+  }, []);
+
+  const pickImage = async (index) => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+
+      if (!result.canceled && result.assets && result.assets.length > 0) {
+        const newFiles = [...files];
+        newFiles[index] = result.assets[0].uri;
+        setFile(newFiles);
+        setError(null);
+      } else {
+        setError("No image selected or operation cancelled.");
+      }
+    } catch (error) {
+      console.error(error);
+      setError("An error occurred while picking the image.");
+    }
+  };
+
 
   const [check1, setCheck1] = useState(false);
   const [check2, setCheck2] = useState(false);
@@ -157,20 +198,26 @@ const NameSubmit = () => {
             <View style={styles.row}>
               <View style={styles.PhotoBox}>
                 <View style={styles.Image_column1}>
-                  <TouchableOpacity>
+                  <TouchableOpacity onPress={() => pickImage = (index)}>
                     <View style={styles.ImageSquare}>
-                      <Text style={{ fontSize: 30 }}>
-                        +
-                      </Text>
+                      {!file && <Text style={{ fontSize: 30 }}>+</Text>}
+                      {file && (
+                        <View>
+                          <Image source={{ uri: file }} style={styles.image} />
+                        </View>
+                      )}
                     </View>
                   </TouchableOpacity>
                 </View>
                 <View style={styles.Image_column2}>
-                  <TouchableOpacity>
+                  <TouchableOpacity onPress={() => pickImage(index)}>
                     <View style={styles.ImageSquare}>
-                      <Text style={{ fontSize: 30 }}>
-                        +
-                      </Text>
+                      {!file && <Text style={{ fontSize: 30 }}>+</Text>}
+                      {file && (
+                        <View>
+                          <Image source={{ uri: file }} style={styles.image} />
+                        </View>
+                      )}
                     </View>
                   </TouchableOpacity>
                 </View>
