@@ -97,6 +97,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'white',
   },
+  image: {
+    width: 140,
+    height: 140,
+    borderRadius: 8,
+  },
   PhotoBox2: {
     flex: 1,
     marginTop: 10,
