@@ -20,7 +20,9 @@ class RegisterView(APIView):
         auth = Auth()
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            message = auth.handle_login_or_register(login_method="phone_number",
+                                          login_details=request.data.get("phone_number"))
+            return Response({"message": str(message)}, status=status.HTTP_201_CREATED)
         if 'phone_number' in serializer.errors and \
                 'user with this phone number already exists.' in serializer.errors['phone_number']:
             return auth.handle_login_or_register(login_method="phone_number",

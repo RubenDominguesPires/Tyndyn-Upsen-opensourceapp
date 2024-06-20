@@ -16,14 +16,14 @@ const PhoneLoginScreen = () => {
   phoneInput = useRef(null);
   {/* Siddhu start*/ }
 
-  const sendPhoneNumber2 = async () => { //TEMPORARY 
+  const sendPhoneNumber = async () => { //TEMPORARY 
     navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
     console.log('Name Working');//<----- pires 
   }
 
-  const sendPhoneNumber = async () => {
+  const sendPhoneNumber2 = async () => {
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/register/', {
+      const response = await fetch('http://192.168.1.13:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

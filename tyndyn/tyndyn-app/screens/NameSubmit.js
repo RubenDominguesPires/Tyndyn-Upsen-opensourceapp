@@ -49,7 +49,7 @@ const NameSubmit = () => {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/profile/', {
+      const response = await fetch('http://192.168.1.13:8000/api/profile/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -576,7 +576,7 @@ const NameSubmit = () => {
               </View>
               <View style={styles.row}>
                 <TouchableOpacity style={styles.Button_page6} onPress={() => {
-                  //handleSubmit();
+                  handleSubmit();
                   Hobbies();
                 }}>
                   <Text style={styles.ButtonText_page6}>

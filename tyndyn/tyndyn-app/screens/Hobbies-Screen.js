@@ -20,7 +20,46 @@ const Hobbies = () => {
       setSelectedHobbies([...selectedHobbies, hobby]);
     }
   };
-  console.log(selectedHobbies);
+
+  const get_info_countries = async () => {
+    try {
+      const has_been = await AsyncStorage.getItem('selectedCountriesVisited');
+      const want_to_go = await AsyncStorage.getItem('selectedCountriesWishToVisit');
+      const data = {
+        has_been: has_been ? JSON.parse(has_been) : [],
+        want_to_go: want_to_go ? JSON.parse(want_to_go) : []
+      };
+      console.log(data);
+      return data;
+    } catch (error) {
+      console.error("Error fetching countries data from AsyncStorage:", error);
+      return { has_been: [], want_to_go: [] };
+    }
+  };
+  
+
+
+  const submitcountries = async () => {
+    try {
+      const countriesData = await get_info_countries();
+      const response = await fetch('http://192.168.1.13:8000/api/countries/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(countriesData)
+      });
+      
+      const data = await response.json();
+      if (response.status == 200) {
+        handleNext();
+      } else {
+        throw new Error(data.message || "Failed to save countries.");
+      }
+    } catch (error) {
+      console.log("Error", error.toString());
+    }
+  };
 
   const toggleHobby_page2 = (hobby_page2) => {
     if (selectedHobbies_page2.includes(hobby_page2)) {
@@ -29,7 +68,6 @@ const Hobbies = () => {
       setSelectedHobbies_page2([...selectedHobbies_page2, hobby_page2]);
     }
   };
-  console.log(selectedHobbies_page2);
 
   //SAVE O CONTINENTE
   const saveAndNavigate = async (continent) => {
@@ -65,21 +103,31 @@ const Hobbies = () => {
     setIsFocused(true);
   };
 
+  const get_info = () => {
+    setSelectedHobbies(prevSelectedHobbies => [
+      ...prevSelectedHobbies,
+      ...selectedHobbies_page2
+    ]);
+  };
   const handleSubmit = async () => {
+    get_info();
+    console.log("EEE",selectedHobbies)
+
+    const data = {
+      "preferences": selectedHobbies,
+    };
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/save_preference/', {
+      const response = await fetch('http://192.168.1.13:8000/api/preference/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          preferences: selectedHobbies
-        })
+        body: JSON.stringify(data)
       });
 
-      const data = await response.json();
+      const responseData  = await response.json();
 
-      console.log("Hobbies submitted successfully:", data);
+      console.log("Hobbies submitted successfully:", responseData);
     } catch (error) {
       console.error("Error submitting hobbies:", error);
     }
@@ -373,7 +421,7 @@ const Hobbies = () => {
                 </Text>
               </View>
               <View style={[styles.column_submit, styles.column_submit3]}>
-                <TouchableOpacity onPress={handleNext}>
+                <TouchableOpacity onPress={submitcountries}>
                   <View style={[styles.circle]}>
                     <Icon name="check" />
                   </View>
@@ -1837,7 +1885,7 @@ const Hobbies = () => {
               </View>
             </View>
             <View style={styles.row}>
-              <TouchableOpacity style={styles.Button_page6} onPress={handleNext}>
+              <TouchableOpacity style={styles.Button_page6} onPress={handleSubmit}>
                 <Text style={styles.ButtonText_page4}>
                   Entendido
                 </Text>
