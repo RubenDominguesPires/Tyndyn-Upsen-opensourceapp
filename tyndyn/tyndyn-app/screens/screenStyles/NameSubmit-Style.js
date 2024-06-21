@@ -172,7 +172,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'white',
   },
-
+  birthbox: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    width: '75%',
+  },
   date_page2: {
     backgroundColor: 'white',
     borderRadius: 10,
@@ -252,6 +256,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: 'white',
+  },
+  disabledButton: {
+    backgroundColor: 'black',
+    color: 'white',
+    opacity: 0.4,
   },
 
   //Page 6------------------------------------------------------------------------

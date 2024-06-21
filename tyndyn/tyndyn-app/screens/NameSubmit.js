@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import * as ImagePicker from "expo-image-picker";
+import { color } from "@rneui/themed/dist/config";
 
 const NameSubmit = () => {
 
@@ -59,10 +60,12 @@ const NameSubmit = () => {
     }
   };
 
+  const [selectedGender, setSelectedGender] = useState(null);
 
-  const [check1, setCheck1] = useState(false);
-  const [check2, setCheck2] = useState(false);
-  const [check3, setCheck3] = useState(false);
+  const handleCheck = (gender) => {
+    setSelectedGender(gender);
+  };
+  console.log(selectedGender);
 
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
@@ -352,56 +355,60 @@ const NameSubmit = () => {
             <ProgressBar progress={0.50} theme={{ colors: { primary: 'black' } }} style={{ marginTop: 20, marginBottom: 20 }} />
             <Text style={styles.title_page2}>¿Cuál es tu fecha de nacimiento?</Text>
             <View style={styles.row}>
-              <View style={styles.column}>
-                <Text style={{ marginLeft: 15 }}>Dia</Text>
-                <TextInput
-                  style={[styles.date_page2, styles.date1_page2]}
-                  placeholder='DD'
-                  placeholderTextColor={'#999999'}
-                  value={day}
-                  keyboardType='number-pad'
-                  onFocus={handleFocus}
-                  onBlur={handleBlur}
-                  onChangeText={setDay}
-                  maxLength={2}
-                />
-              </View>
-              <View style={styles.column}>
-                <Text style={{ marginLeft: 15 }}>Mes</Text>
-                <TextInput
-                  style={[styles.date_page2, styles.date2_page2]}
-                  placeholder='MM'
-                  placeholderTextColor={'#999999'}
-                  value={month}
-                  keyboardType='number-pad'
-                  onFocus={handleFocus}
-                  onBlur={handleBlur}
-                  onChangeText={setMonth}
-                  maxLength={2}
-                />
-              </View>
-              <View style={styles.column}>
-                <Text style={{ marginLeft: 15 }}>Año</Text>
-                <TextInput
-                  style={[styles.date_page2, styles.date3_page2]}
-                  placeholder='AAAA'
-                  placeholderTextColor={'#999999'}
-                  value={year}
-                  keyboardType='number-pad'
-                  onFocus={handleFocus}
-                  onBlur={handleBlur}
-                  onChangeText={setYear}
-                  maxLength={4}
-                />
+              <View style={styles.birthbox}>
+                <View style={styles.column}>
+                  <Text style={{ marginLeft: 15 }}>Dia</Text>
+                  <TextInput
+                    style={[styles.date_page2, styles.date1_page2]}
+                    placeholder='DD'
+                    placeholderTextColor={'#999999'}
+                    value={day}
+                    keyboardType='number-pad'
+                    onFocus={handleFocus}
+                    onBlur={handleBlur}
+                    onChangeText={setDay}
+                    maxLength={2}
+                  />
+                </View>
+                <View style={styles.column}>
+                  <Text style={{ marginLeft: 15 }}>Mes</Text>
+                  <TextInput
+                    style={[styles.date_page2, styles.date2_page2]}
+                    placeholder='MM'
+                    placeholderTextColor={'#999999'}
+                    value={month}
+                    keyboardType='number-pad'
+                    onFocus={handleFocus}
+                    onBlur={handleBlur}
+                    onChangeText={setMonth}
+                    maxLength={2}
+                  />
+                </View>
+                <View style={styles.column}>
+                  <Text style={{ marginLeft: 15 }}>Año</Text>
+                  <TextInput
+                    style={[styles.date_page2, styles.date3_page2]}
+                    placeholder='AAAA'
+                    placeholderTextColor={'#999999'}
+                    value={year}
+                    keyboardType='number-pad'
+                    onFocus={handleFocus}
+                    onBlur={handleBlur}
+                    onChangeText={setYear}
+                    maxLength={4}
+                  />
+                </View>
               </View>
             </View>
             <View style={styles.row}>
               <View style={styles.submission_container2}>
                 <Icon name="eye" style={styles.EyeIcon2} />
                 <Text style={styles.subtitle2}>Tus possibles matches solo véran tu{"\n"}edad, no tu fecha de nacimiento</Text>
-                <TouchableOpacity onPress={handleNext} >
-                  <View style={styles.circle2}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!day || !month || !year}              >
+                  <View style={!day || !month || !year ? [styles.circle2, styles.disabledButton] : styles.circle2}>
+                    <Icon name="check"
+                      style={year ? year : { color: 'white' }} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -429,8 +436,8 @@ const NameSubmit = () => {
                       center
                       iconRight
                       title="Mujer"
-                      checked={check1}
-                      onPress={() => setCheck1(!check1)}
+                      checked={selectedGender === 'Mujer'}
+                      onPress={() => handleCheck('Mujer')}
                       containerStyle={styles.CheckBox}
                       checkedColor="black"   // Define a cor do ícone quando está marcado
                       uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -444,12 +451,12 @@ const NameSubmit = () => {
                       center
                       iconRight
                       title="Hombre"
-                      checked={check2}
+                      checked={selectedGender === 'Hombre'}
+                      onPress={() => handleCheck('Hombre')}
                       containerStyle={styles.CheckBox}
                       checkedColor="black"   // Define a cor do ícone quando está marcado
                       uncheckedColor="black" // Define a cor do ícone quando está desmarcado
                       textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck2(!check2)}
                     />
                   </View>
                 </View>
@@ -459,12 +466,12 @@ const NameSubmit = () => {
                       center
                       iconRight
                       title="No binario"
-                      checked={check3}
+                      checked={selectedGender === 'No_Binario'}
+                      onPress={() => handleCheck('No_Binario')}
                       containerStyle={styles.CheckBox}
                       checkedColor="black"   // Define a cor do ícone quando está marcado
                       uncheckedColor="black" // Define a cor do ícone quando está desmarcado
                       textStyle={styles.CheckBoxText}
-                      onPress={() => setCheck3(!check3)}
                     />
                   </View>
                 </View>
@@ -476,9 +483,13 @@ const NameSubmit = () => {
                     Siempre puedes actualizar esto más{"\n"}
                     tarde. Estamos contigo.
                   </Text>
-                  <TouchableOpacity onPress={handleNext} >
-                    <View style={styles.circle3}>
-                      <Icon name="check" />
+                  <TouchableOpacity
+                    onPress={handleNext}
+                    disabled={!selectedGender}
+                  >
+                    <View style={selectedGender ? styles.circle3 : [styles.circle3, styles.disabledButton]}>
+                      <Icon name="check"
+                        style={selectedGender ? selectedGender : { color: 'white' }} />
                     </View>
                   </TouchableOpacity>
                 </View>
