@@ -14,6 +14,7 @@ const NameSubmit = () => {
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [notifications, setNotifications] = useState(false);
   const [step, setStep] = useState(1);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -97,7 +98,7 @@ const NameSubmit = () => {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://192.168.1.135:8000/api/profile/', {
+      const response = await fetch('http://192.168.1.13:8000/api/profile/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -107,7 +108,9 @@ const NameSubmit = () => {
           dob: `${year}-${month}-${day}`,
           gender: check1 ? "Mujer" : check2 ? "Hombre" : check3 ? "No binario" : "",
           show_gender: isEnabled,
-          mode: check4 ? "Date" : check5 ? "BFF" : check6 ? "Bizz" : ""
+          notifications : notifications,
+          mode: check4 ? "Date" : check5 ? "BFF" : check6 ? "Bizz" : "",
+          has_created_profile : true
         })
       });
 
@@ -144,7 +147,10 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <TouchableOpacity style={styles.Button_page6} onPress={handleNext}>
+                <TouchableOpacity style={styles.Button_page6}onPress={() => {
+                  handleNext();
+                  setNotifications(true);
+                }}>
                   <Text style={styles.ButtonText_page6}>
                     Permitir notificaciones
                   </Text>
@@ -656,7 +662,7 @@ const NameSubmit = () => {
               </View>
               <View style={styles.row}>
                 <TouchableOpacity style={styles.Button_page6} onPress={() => {
-                  //handleSubmit();
+                  handleSubmit();
                   Hobbies();
                 }}>
                   <Text style={styles.ButtonText_page6}>

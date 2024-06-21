@@ -39,10 +39,20 @@ class Auth():
                 "iat": datetime.datetime.utcnow()
             }
             jwt_token = jwt.encode(payload, "secret", algorithm="HS256")
+            #if self._get_user_profile(user.id):
+            #    response_data = {"message":"Profile Found."}
+            #    response = Response(response_data, status=status.HTTP_200_OK)
+            #else:
             response_data = {"message": "Login successful"}
             response = Response(response_data, status=status.HTTP_201_CREATED)
             response.set_cookie(key='jwt', value=jwt_token, httponly=True)
             return response
+        
+    def _get_user_profile(self,user_id):
+        profile = get_object_or_404(User,id = user_id)
+        return profile.has_created_profile
+        
+        
     def _get_user(self, request):
         try:
             payload = self.authenticate(request)

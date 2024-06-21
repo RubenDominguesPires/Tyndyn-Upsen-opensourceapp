@@ -30,7 +30,7 @@ class UserLoginSerializer(serializers.ModelSerializer):
 class ProfileSavingSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'dob', 'gender', 'location', 'bio', 'profile_pic',"notifications","show_gender","mode"]
+        fields = ['id', 'username', 'dob', 'gender', 'location', 'bio', 'profile_pic',"notifications","show_gender","mode","has_created_profile"]
 
 
 class ItemSerializer(serializers.ModelSerializer):
