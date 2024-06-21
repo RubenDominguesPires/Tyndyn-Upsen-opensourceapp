@@ -17,11 +17,11 @@ const NameSubmit = () => {
   const [isFocused, setIsFocused] = useState(false);
 
   //IMAGE SAVING (i think xD)
-  const [file, setFile] = useState(null, null);
+  const [files, setFiles] = useState([Array(8).fill(null)]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    (async () => {
+    const requestMediaLibraryPermissions = async () => {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (status !== "granted") {
         Alert.alert(
@@ -29,8 +29,11 @@ const NameSubmit = () => {
           "Sorry, we need camera roll permission to upload images."
         );
       }
-    })();
-  }, []);
+    };
+
+    // Chama a função assíncrona imediatamente
+    requestMediaLibraryPermissions();
+  }, [files]);
 
   const pickImage = async (index) => {
     try {
@@ -44,8 +47,9 @@ const NameSubmit = () => {
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const newFiles = [...files];
         newFiles[index] = result.assets[0].uri;
-        setFile(newFiles);
+        setFiles(newFiles);
         setError(null);
+        console.log("Updated files array:", newFiles); // Log the updated array
       } else {
         setError("No image selected or operation cancelled.");
       }
@@ -198,24 +202,24 @@ const NameSubmit = () => {
             <View style={styles.row}>
               <View style={styles.PhotoBox}>
                 <View style={styles.Image_column1}>
-                  <TouchableOpacity onPress={() => pickImage = (index)}>
+                  <TouchableOpacity onPress={() => pickImage(1)}>
                     <View style={styles.ImageSquare}>
-                      {!file && <Text style={{ fontSize: 30 }}>+</Text>}
-                      {file && (
+                      {!files[1] && <Text style={{ fontSize: 30 }}>+</Text>}
+                      {files[1] && (
                         <View>
-                          <Image source={{ uri: file }} style={styles.image} />
+                          <Image source={{ uri: files[1] }} style={styles.image} />
                         </View>
                       )}
                     </View>
                   </TouchableOpacity>
                 </View>
                 <View style={styles.Image_column2}>
-                  <TouchableOpacity onPress={() => pickImage(index)}>
+                  <TouchableOpacity onPress={() => pickImage(2)}>
                     <View style={styles.ImageSquare}>
-                      {!file && <Text style={{ fontSize: 30 }}>+</Text>}
-                      {file && (
+                      {!files[2] && <Text style={{ fontSize: 30 }}>+</Text>}
+                      {files[2] && (
                         <View>
-                          <Image source={{ uri: file }} style={styles.image} />
+                          <Image source={{ uri: files[2] }} style={styles.image} />
                         </View>
                       )}
                     </View>
@@ -252,29 +256,38 @@ const NameSubmit = () => {
               <View style={styles.row}>
                 <View style={styles.PhotoBox2}>
                   <View style={styles.Image_column1_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(3)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[3] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[3] && (
+                          <View>
+                            <Image source={{ uri: files[3] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>
                   <View style={styles.Image_column2_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(4)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[4] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[4] && (
+                          <View>
+                            <Image source={{ uri: files[4] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>
                   <View style={styles.Image_column2_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(5)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[5] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[5] && (
+                          <View>
+                            <Image source={{ uri: files[5] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>
@@ -283,29 +296,38 @@ const NameSubmit = () => {
               <View style={styles.row}>
                 <View style={styles.PhotoBox2}>
                   <View style={styles.Image_column1_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(6)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[6] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[6] && (
+                          <View>
+                            <Image source={{ uri: files[6] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>
                   <View style={styles.Image_column2_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(7)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[7] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[7] && (
+                          <View>
+                            <Image source={{ uri: files[7] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>
                   <View style={styles.Image_column2_page2}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => pickImage(8)}>
                       <View style={styles.ImageSquare2}>
-                        <Text style={{ fontSize: 30 }}>
-                          +
-                        </Text>
+                        {!files[8] && <Text style={{ fontSize: 30 }}>+</Text>}
+                        {files[8] && (
+                          <View>
+                            <Image source={{ uri: files[8] }} style={styles.image2} />
+                          </View>
+                        )}
                       </View>
                     </TouchableOpacity>
                   </View>

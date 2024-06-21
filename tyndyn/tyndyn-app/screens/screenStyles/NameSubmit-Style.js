@@ -127,6 +127,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'white',
   },
+  image2: {
+    width: 90,
+    height: 90,
+    borderRadius: 8,
+  },
 
   // Page 4 styles ------------------------------------------------------------------------
   dateContainer: {

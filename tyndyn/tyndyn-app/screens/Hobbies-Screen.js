@@ -65,15 +65,23 @@ const Hobbies = () => {
     setIsFocused(true);
   };
 
+  const get_info = () => {
+    setSelectedHobbies(prevSelectedHobbies => [
+      ...prevSelectedHobbies,
+      ...selectedHobbies_page2
+    ]);
+  };
+
   const handleSubmit = async () => {
     try {
+      get_info();
       const response = await fetch('http://192.168.1.135:8000/api/save_preference/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          preferences: selectedHobbies
+          "preferences": selectedHobbies
         })
       });
 

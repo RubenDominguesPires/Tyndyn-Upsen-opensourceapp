@@ -65,13 +65,21 @@ class UserCountriesSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserCountries
         fields = ["user", "has_been", "want_to_go"]
+        extra_kwargs = {
+            'user': {'read_only': True}
+        }
+
+    def to_internal_value(self, data):
+        internal_value = super(UserCountriesSerializer, self).to_internal_value(data)
+        internal_value['user'] = self.context['user']
+        return internal_value
 
     def create(self, validated_data):
-        user = validated_data.get('user')
+        validated_data['user'] = self.context['user']
         has_been = validated_data.get('has_been', [])
         want_to_go = validated_data.get('want_to_go', [])
 
-        user_countries, created = UserCountries.objects.get_or_create(user=user)
+        user_countries, created = UserCountries.objects.get_or_create(user=validated_data['user'])
 
         # Extend the existing has_been list
         user_countries.has_been = list(set(user_countries.has_been + has_been))
