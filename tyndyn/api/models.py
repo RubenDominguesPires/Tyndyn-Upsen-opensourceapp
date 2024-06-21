@@ -16,6 +16,7 @@ class User(AbstractUser):
     show_gender = models.BooleanField(default=False)
     notifications = models.BooleanField(default=False)
     profile_pic = models.ImageField(upload_to='profile_pics/', blank=True, null=True)
+    has_created_profile = models.BooleanField(default=False)
 
     def __str__(self):
         return self.username if self.username else 'No Name'

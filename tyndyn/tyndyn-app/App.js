@@ -8,6 +8,7 @@ import PhoneLogginScreen from './screens/Phone-Login-Screen';
 import NameSubmit from './screens/NameSubmit';
 import Hobbies from './screens/Hobbies-Screen';
 import Country from './screens/Country-Screen-Visited';
+import Profile from './screens/Profile-Screen';
 import WishToVisitScreen from './screens/Country-Screen-noVisited';
 
 const Stack = createStackNavigator();
@@ -36,6 +37,17 @@ const App = () => {
           component={AppleLoginScreen}
           options={{
             title: 'Login com Apple',
+            headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
+            headerTintColor: 'white', // cor do texto na barra de navegação
+          }}
+        />
+
+          {/* FACEBOOK LOGIN NAVIGATION SYNTAX */}
+        <Stack.Screen
+          name="Profile"
+          component={Profile}
+          options={{
+            title: 'Profile',
             headerStyle: { backgroundColor: '#809BBF' }, // cor da barra de navegação
             headerTintColor: 'white', // cor do texto na barra de navegação
           }}

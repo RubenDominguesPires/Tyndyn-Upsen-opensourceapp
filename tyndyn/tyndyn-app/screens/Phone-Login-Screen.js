@@ -32,10 +32,13 @@ const PhoneLoginScreen = () => {
       });
       console.log("Calling The api " + formattedValue);
       const data = await response.json();
+      console.log(response.status);
       if (response.status == 201) {
         navigation.navigate('NameSubmit') //<----- pires IGNORE VERIFICATION 
         console.log('Name Working');//<----- pires 
-      } else {
+      } else if (response.status == 200) {
+        navigation.navigate("Profile");
+      }else{
         throw new Error(data.message || "Failed to save phone number");
       }
     } catch (error) {
