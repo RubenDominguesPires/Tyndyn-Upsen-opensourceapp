@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, Keyboard } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, Keyboard, Alert } from "react-native";
 import PhoneInput from "react-native-phone-number-input";
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import styles from './screenStyles/phone-login-styles';
@@ -22,6 +22,7 @@ const PhoneLoginScreen = () => {
   }
 
   const sendPhoneNumber2 = async () => {
+    navigation.navigate('NameSubmit')
     try {
       const response = await fetch('http://192.168.1.13:8000/api/register/', {
         method: 'POST',
@@ -38,7 +39,7 @@ const PhoneLoginScreen = () => {
         console.log('Name Working');//<----- pires 
       } else if (response.status == 200) {
         navigation.navigate("Profile");
-      }else{
+      } else {
         throw new Error(data.message || "Failed to save phone number");
       }
     } catch (error) {
@@ -83,15 +84,6 @@ const PhoneLoginScreen = () => {
             autoFocus
           />
         </View>
-        <View style={styles.subtitle_container}>
-          <Icon name="lock" style={styles.LockIcon} />
-          <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
-          <TouchableOpacity onPress={sendPhoneNumber2}>
-            <View style={styles.circle}>
-              <Icon name="check" />
-            </View>
-          </TouchableOpacity>
-        </View>
         <TouchableOpacity onPress={handleCheckPhoneNumber}>
           <Text style={styles.check}>Check</Text>
         </TouchableOpacity>
@@ -102,6 +94,18 @@ const PhoneLoginScreen = () => {
             <Text>Valid: {valid ? "true" : "false"}</Text>
           </View>
         )}
+        <View style={styles.subtitle_container}>
+          <Icon name="lock" style={styles.LockIcon} />
+          <Text style={styles.subtitle}>Nunca lo compartiremos con nadie más y no aparecerá en tu perfil</Text>
+          <TouchableOpacity
+            disabled={!formattedValue}
+            onPress={sendPhoneNumber2}>
+            <View style={formattedValue ? styles.circle : [styles.circle, styles.disabledButton]}>
+              <Icon name="check"
+                style={formattedValue ? formattedValue : { color: 'white' }} />
+            </View>
+          </TouchableOpacity>
+        </View>
       </View>
     </TouchableWithoutFeedback>
   );

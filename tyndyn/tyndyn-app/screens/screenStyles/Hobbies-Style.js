@@ -96,6 +96,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: 'white',
   },
+  disabledButton: {
+    backgroundColor: 'black',
+    color: 'white',
+    opacity: 0.4,
+  },
 
   column_submit: {
     justifyContent: 'center',

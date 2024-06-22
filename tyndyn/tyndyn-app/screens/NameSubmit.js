@@ -6,7 +6,6 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import * as ImagePicker from "expo-image-picker";
-import { color } from "@rneui/themed/dist/config";
 
 const NameSubmit = () => {
 
@@ -61,19 +60,29 @@ const NameSubmit = () => {
     }
   };
 
+  const allImagesAdded = files[1] && files[2];
+  const allImagesAdded_page2 = files[3] && files[4] && files[5];
+
   const [selectedGender, setSelectedGender] = useState(null);
 
   const handleCheck = (gender) => {
     setSelectedGender(gender);
+    console.log(selectedGender);
   };
-  console.log(selectedGender);
+
+  const [selectedModo, setSelectedModo] = useState(null);
+
+  const handleCheckModo = (modo) => {
+    setSelectedModo(modo);
+    console.log(selectedModo);
+  };
 
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
-  const [check4, setCheck4] = useState(false);
-  const [check5, setCheck5] = useState(false);
-  const [check6, setCheck6] = useState(false);
+  const [check4] = useState(false);
+  const [check5] = useState(false);
+  const [check6] = useState(false);
 
   const navigation = useNavigation(); // Obtém o objeto de navegação
   const Hobbies = () => {
@@ -108,9 +117,9 @@ const NameSubmit = () => {
           dob: `${year}-${month}-${day}`,
           gender: check1 ? "Mujer" : check2 ? "Hombre" : check3 ? "No binario" : "",
           show_gender: isEnabled,
-          notifications : notifications,
+          notifications: notifications,
           mode: check4 ? "Date" : check5 ? "BFF" : check6 ? "Bizz" : "",
-          has_created_profile : true
+          has_created_profile: true
         })
       });
 
@@ -147,7 +156,7 @@ const NameSubmit = () => {
                 </Text>
               </View>
               <View style={styles.row}>
-                <TouchableOpacity style={styles.Button_page6}onPress={() => {
+                <TouchableOpacity style={styles.Button_page6} onPress={() => {
                   handleNext();
                   setNotifications(true);
                 }}>
@@ -186,9 +195,12 @@ const NameSubmit = () => {
             <View style={styles.submission_container}>
               <Icon name="eye" style={styles.EyeIcon} />
               <Text style={styles.subtitle}>Este aparecerá en tu perfil.</Text>
-              <TouchableOpacity onPress={handleNext} >
-                <View style={styles.circle}>
-                  <Icon name="check" />
+              <TouchableOpacity onPress={handleNext}
+                disabled={!name}
+              >
+                <View style={name ? styles.circle : [styles.circle, styles.disabledButton]}>
+                  <Icon name="check"
+                    style={name ? name : { color: 'white' }} />
                 </View>
               </TouchableOpacity>
             </View>
@@ -238,9 +250,10 @@ const NameSubmit = () => {
             </View>
             <View style={styles.row}>
               <View style={[styles.submission_container4, { marginTop: 130 }]}>
-                <TouchableOpacity onPress={handleNext} >
-                  <View style={styles.circle}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!allImagesAdded}>
+                  <View style={[styles.circle, !allImagesAdded && styles.disabledButton]}>
+                    <Icon name="check" style={!allImagesAdded ? { color: 'white' } : styles.iconEnabled} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -347,9 +360,10 @@ const NameSubmit = () => {
             </View>
             <View style={styles.row}>
               <View style={[styles.submission_container4, { marginTop: 100 }]}>
-                <TouchableOpacity onPress={handleNext} >
-                  <View style={styles.circle}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!allImagesAdded_page2}>
+                  <View style={[styles.circle, !allImagesAdded_page2 && styles.disabledButton]}>
+                    <Icon name="check" style={!allImagesAdded_page2 ? { color: 'white' } : styles.iconEnabled} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -472,8 +486,8 @@ const NameSubmit = () => {
                       center
                       iconRight
                       title="No binario"
-                      checked={selectedGender === 'No_Binario'}
-                      onPress={() => handleCheck('No_Binario')}
+                      checked={selectedGender === 'No Binario'}
+                      onPress={() => handleCheck('No Binario')}
                       containerStyle={styles.CheckBox}
                       checkedColor="black"   // Define a cor do ícone quando está marcado
                       uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -531,7 +545,7 @@ const NameSubmit = () => {
                 <View style={styles.genderDisplay}>
                   <Text style={{ opacity: isEnabled ? 1 : 0.3 }}>Aparecerá como:</Text>
                   <View style={[styles.genderBox, { opacity: isEnabled ? 1 : 0.3 }]}>
-                    <Text style={styles.genderText}>Mujer</Text>
+                    <Text style={styles.genderText}>{selectedGender}</Text>
                   </View>
                 </View>
               </View>
@@ -574,10 +588,10 @@ const NameSubmit = () => {
                       </View>
                       <View style={styles.column_child2_page5}>
                         <CheckBox
-                          checked={check4}
                           checkedColor="black"
                           uncheckedColor="black"
-                          onPress={() => setCheck4(!check4)}
+                          checked={selectedModo === 'Date'}
+                          onPress={() => handleCheckModo('Date')}
                         />
                       </View>
                     </View>
@@ -592,10 +606,10 @@ const NameSubmit = () => {
                       </View>
                       <View style={styles.column_child2_page5}>
                         <CheckBox
-                          checked={check5}
                           checkedColor="black"
                           uncheckedColor="black"
-                          onPress={() => setCheck5(!check5)}
+                          checked={selectedModo === 'BFF'}
+                          onPress={() => handleCheckModo('BFF')}
                         />
                       </View>
                     </View>
@@ -610,10 +624,10 @@ const NameSubmit = () => {
                       </View>
                       <View style={styles.column_child2_page5}>
                         <CheckBox
-                          checked={check6}
                           checkedColor="black"
                           uncheckedColor="black"
-                          onPress={() => setCheck6(!check6)}
+                          checked={selectedModo === 'Bizz'}
+                          onPress={() => handleCheckModo('Bizz')}
                         />
                       </View>
                     </View>
@@ -626,9 +640,12 @@ const NameSubmit = () => {
                   <Text style={styles.text5}>
                     Solo se mostrará tu perfil a la gente que{"\n"}
                     esté en el mismo modo.</Text>
-                  <TouchableOpacity onPress={handleNext} >
-                    <View style={styles.circle5}>
-                      <Icon name="check" />
+                  <TouchableOpacity
+                    disabled={!selectedModo}
+                    onPress={handleNext} >
+                    <View style={selectedModo ? styles.circle5 : [styles.circle5, styles.disabledButton]}>
+                      <Icon name="check"
+                        style={selectedModo ? selectedModo : { color: 'white' }} />
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -654,7 +671,7 @@ const NameSubmit = () => {
                   etapa de tu vida
                 </Text>
                 <Text style={styles.subtitle_page6}>
-                  BFF te ayudará a hacer nuevas{"\n"}
+                  {selectedModo} te ayudará a hacer nuevas{"\n"}
                   amistades, tanto si acabas de{"\n"}
                   mudarte a otra ciudad como si solo{"\n"}
                   quieres expandir tu círculo social.

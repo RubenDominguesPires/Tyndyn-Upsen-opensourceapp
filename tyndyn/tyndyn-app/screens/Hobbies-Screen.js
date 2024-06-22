@@ -12,6 +12,7 @@ const Hobbies = () => {
   const navigation = useNavigation();
   const [selectedHobbies, setSelectedHobbies] = useState([]);
   const [selectedHobbies_page2, setSelectedHobbies_page2] = useState([]);
+  const [selectedHobbies_page3, setSelectedHobbies_page3] = useState([]);
 
   const toggleHobby = (hobby) => {
     if (selectedHobbies.includes(hobby)) {
@@ -21,6 +22,7 @@ const Hobbies = () => {
     }
   };
   console.log(selectedHobbies);
+  const allHobbiesSelected_page2 = selectedHobbies.length === 3;
 
   const toggleHobby_page2 = (hobby_page2) => {
     if (selectedHobbies_page2.includes(hobby_page2)) {
@@ -30,6 +32,17 @@ const Hobbies = () => {
     }
   };
   console.log(selectedHobbies_page2);
+  const allHobbiesSelected = selectedHobbies_page2.length === 5;
+
+  const toggleHobby_page3 = (hobby_page3) => {
+    if (selectedHobbies_page3.includes(hobby_page3)) {
+      setSelectedHobbies_page3(selectedHobbies_page3.filter(item => item !== hobby_page3));
+    } else if (selectedHobbies_page3.length < 5) {
+      setSelectedHobbies_page3([...selectedHobbies_page3, hobby_page3]);
+    }
+  };
+  console.log(selectedHobbies_page3);
+  const allHobbiesSelected_page3 = selectedHobbies_page3.length === 5;
 
   //SAVE O CONTINENTE
   const saveAndNavigate = async (continent) => {
@@ -54,12 +67,12 @@ const Hobbies = () => {
   const [step, setStep] = useState(1);
 
   //PAGE 3
-  const [check1, setCheck1] = useState(false);
-  const [check2, setCheck2] = useState(false);
-  const [check3, setCheck3] = useState(false);
-  const [check4, setCheck4] = useState(false);
-  const [check5, setCheck5] = useState(false);
-  const [check6, setCheck6] = useState(false);
+  const [selectedSentimental, setSelectedSentimental] = useState(null);
+
+  const handleCheck = (sentimental) => {
+    setSelectedSentimental(sentimental);
+    console.log(selectedSentimental);
+  };
 
   const handleFocus = () => {
     setIsFocused(true);
@@ -161,8 +174,8 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Turismo_de_luxo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Turismo_de_luxo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Grupo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page2('Grupo')}
                     >
                       <Text>
                         👨‍👩‍👧‍👧 Grupo
@@ -381,9 +394,10 @@ const Hobbies = () => {
                 </Text>
               </View>
               <View style={[styles.column_submit, styles.column_submit3]}>
-                <TouchableOpacity onPress={handleNext}>
-                  <View style={[styles.circle]}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!allHobbiesSelected}>
+                  <View style={[styles.circle, !allHobbiesSelected && styles.disabledButton]}>
+                    <Icon name="check" style={!allHobbiesSelected ? { color: 'white' } : styles.iconEnabled} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -709,9 +723,10 @@ const Hobbies = () => {
                 </Text>
               </View>
               <View style={[styles.column_submit, styles.column_submit3]}>
-                <TouchableOpacity onPress={handleNext}>
-                  <View style={[styles.circle]}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!allHobbiesSelected_page2}>
+                  <View style={[styles.circle, !allHobbiesSelected_page2 && styles.disabledButton]}>
+                    <Icon name="check" style={!allHobbiesSelected_page2 ? { color: 'white' } : styles.iconEnabled} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -749,72 +764,72 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Arte') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Arte')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Arte') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Arte')}
                     >
                       <Text>
                         🎨 Arte
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Diseño') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Diseño')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Diseño') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Diseño')}
                     >
                       <Text>
                         ✏️ Diseño
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Maquillaje') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Maquillaje')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Maquillaje') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Maquillaje')}
                     >
                       <Text>
                         💄 Maquillaje
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Fotografia') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Fotografia')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Fotografia') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Fotografia')}
                     >
                       <Text>
                         📷 Fotografia
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Escribir') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Escribir')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Escribir') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Escribir')}
                     >
                       <Text>
                         ✍️ Escribir
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Cantar') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Cantar')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Cantar') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Cantar')}
                     >
                       <Text>
                         🎤 Cantar
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Bailar') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Bailar')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Bailar') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Bailar')}
                     >
                       <Text>
                         💃 Bailar
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Manualidades') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Manualidades')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Manualidades') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Manualidades')}
                     >
                       <Text>
                         📎 Manualidades
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Hacer_videos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Hacer_videos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Hacer_videos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Hacer_videos')}
                     >
                       <Text>
                         📼 Hacer videos
@@ -831,64 +846,64 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Bádminton') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Bádminton')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Bádminton') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Bádminton')}
                     >
                       <Text>
                         🏸 Bádminton
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ciclismo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Ciclismo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Ciclismo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Ciclismo')}
                     >
                       <Text>
                         🚴 Ciclismo
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Gimnasio') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Gimnasio')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Gimnasio') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Gimnasio')}
                     >
                       <Text>
                         🏋️ Gimnasio
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('HIIT') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('HIIT')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('HIIT') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('HIIT')}
                     >
                       <Text>
                         💪 HIIT
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Senderismo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Senderismo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Senderismo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Senderismo')}
                     >
                       <Text>
                         👟 Senderismo
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Montar_a_caballo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Montar_a_caballo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Montar_a_caballo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Montar_a_caballo')}
                     >
                       <Text>
                         🐎 Montar a caballo
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Pilates') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Pilates')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Pilates') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Pilates')}
                     >
                       <Text>
                         🤸 Pilates
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Escalada') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Escalada')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Escalada') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Escalada')}
                     >
                       <Text>
                         🧗 Escalada
@@ -905,64 +920,64 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Conciertos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Conciertos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Conciertos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Conciertos')}
                     >
                       <Text>
                         🎟️ Conciertos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Monólogos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Monólogos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Monólogos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Monólogos')}
                     >
                       <Text>
                         🎙️ Monólogos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Festivales') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Festivales')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Festivales') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Festivales')}
                     >
                       <Text>
                         🎊 Festivales
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Museos_y_exposiciones') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Museos_y_exposiciones')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Museos_y_exposiciones') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Museos_y_exposiciones')}
                     >
                       <Text>
                         🏛️ Museos y exposiciones
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Teatro') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Teatro')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Teatro') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Teatro')}
                     >
                       <Text>
                         🎭 Teatro
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Discotecas') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Discotecas')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Discotecas') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Discotecas')}
                     >
                       <Text>
                         🕺 Discotecas
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Bares') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Bares')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Bares') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Bares')}
                     >
                       <Text>
                         🍻 Bares
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Clubs_de_lectura') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Clubs_de_lectura')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Clubs_de_lectura') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Clubs_de_lectura')}
                     >
                       <Text>
                         📖 Clubs de lectura
@@ -979,80 +994,80 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Comedia') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Comedia')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Comedia') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Comedia')}
                     >
                       <Text>
                         📺 Comedia
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Drama') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Drama')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Drama') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Drama')}
                     >
                       <Text>
                         📺 Drama
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Terror') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Terror')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Terror') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Terror')}
                     >
                       <Text>
                         📺 Terror
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Fantasía') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Fantasía')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Fantasía') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Fantasía')}
                     >
                       <Text>
                         📺 Fantasía
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ciencia_ficción') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Ciencia_ficción')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Ciencia_ficción') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Ciencia_ficción')}
                     >
                       <Text>
                         📺 Ciencia ficción
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Comedia_romántica') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Comedia_romántica')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Comedia_romántica') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Comedia_romántica')}
                     >
                       <Text>
                         📺 Comedia romántica
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Bollywood') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Bollywood')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Bollywood') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Bollywood')}
                     >
                       <Text>
                         📺 Bollywood
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Indie') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Indie')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Indie') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Indie')}
                     >
                       <Text>
                         📺 Indie
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Acción') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Acción')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Acción') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Acción')}
                     >
                       <Text>
                         📺 Acción
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('K_dramas') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('K_dramas')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('K_dramas') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('K_dramas')}
                     >
                       <Text>
                         📺 K-dramas
@@ -1069,64 +1084,64 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Hip_Hop') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Hip_Hop')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Hip_Hop') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Hip_Hop')}
                     >
                       <Text>
                         🎵 Hip-Hop
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Rock') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Rock')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Rock') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Rock')}
                     >
                       <Text>
                         🎵 Rock
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Electrónica') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Electrónica')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Electrónica') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Electrónica')}
                     >
                       <Text>
                         🎵 Electrónica
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('R&B') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('R&B')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('R&B') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('R&B')}
                     >
                       <Text>
                         🎵 R&B
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Clásica') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Clásica')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Clásica') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Clásica')}
                     >
                       <Text>
                         🎵 Clásica
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Country') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Country')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Country') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Country')}
                     >
                       <Text>
                         🎵 Country
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Jazz') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Jazz')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Jazz') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Jazz')}
                     >
                       <Text>
                         🎵 Jazz
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Soul') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Soul')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Soul') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Soul')}
                     >
                       <Text>
                         🎵 Soul
@@ -1143,80 +1158,80 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Perros') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Perros')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Perros') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Perros')}
                     >
                       <Text>
                         🐶 Perros
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Gatos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Gatos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Gatos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Gatos')}
                     >
                       <Text>
                         🐱 Gatos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Conejos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Conejos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Conejos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Conejos')}
                     >
                       <Text>
                         🐇 Conejos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Pájaros') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Pájaros')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Pájaros') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Pájaros')}
                     >
                       <Text>
                         🐦 Pájaros
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Serpientes') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Serpientes')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Serpientes') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Serpientes')}
                     >
                       <Text>
                         🐍 Serpientes
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Lagartijas') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Lagartijas')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Lagartijas') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Lagartijas')}
                     >
                       <Text>
                         🦎 Lagartijas
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Tortugas') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Tortugas')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Tortugas') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Tortugas')}
                     >
                       <Text>
                         🐢 Tortugas
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Peces') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Peces')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Peces') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Peces')}
                     >
                       <Text>
                         🐟 Peces
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Hámsters') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Hámsters')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Hámsters') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Hámsters')}
                     >
                       <Text>
                         🐹 Hámsters
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Caballos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Caballos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Caballos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Caballos')}
                     >
                       <Text>
                         🐴 Caballos
@@ -1233,80 +1248,80 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Derechos_LGBTQ+') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Derechos_LGBTQ+')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Derechos_LGBTQ+') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Derechos_LGBTQ+')}
                     >
                       <Text>
                         🏳️‍🌈 Derechos LGBTQ+
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Black_Lives_Matter') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Black_Lives_Matter')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Black_Lives_Matter') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Black_Lives_Matter')}
                     >
                       <Text>
                         🖤 Black Lives Matter
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Feminismo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Feminismo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Feminismo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Feminismo')}
                     >
                       <Text>
                         💛 Feminismo
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Derecho_al_voto') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Derecho_al_voto')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Derecho_al_voto') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Derecho_al_voto')}
                     >
                       <Text>
                         ☑️ Derecho al voto
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Derechos_humanos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Derechos_humanos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Derechos_humanos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Derechos_humanos')}
                     >
                       <Text>
                         📜 Derechos humanos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Medio_ambiente') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Medio_ambiente')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Medio_ambiente') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Medio_ambiente')}
                     >
                       <Text>
                         🌎 Medio ambiente
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Stop_Asian_Hate') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Stop_Asian_Hate')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Stop_Asian_Hate') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Stop_Asian_Hate')}
                     >
                       <Text>
                         🚫 Stop Asian Hate
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ecologista') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Ecologista')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Ecologista') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Ecologista')}
                     >
                       <Text>
                         ♻️ Ecologista
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ecoturismo') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Ecoturismo')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Ecoturismo') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Ecoturismo')}
                     >
                       <Text>
                         ♻️ Ecoturismo
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Sostenibilididad') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Sostenibilididad')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Sostenibilididad') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Sostenibilididad')}
                     >
                       <Text>
                         🌳 Sostenibilididad
@@ -1323,32 +1338,32 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Astrologia') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Astrologia')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Astrologia') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Astrologia')}
                     >
                       <Text>
                         💫 Astrologia
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Ley_de_la_atracción') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Ley_de_la_atracción')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Ley_de_la_atracción') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Ley_de_la_atracción')}
                     >
                       <Text>
                         🧲 Ley de la atracción
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Espiritual') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Espiritual')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Espiritual') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Espiritual')}
                     >
                       <Text>
                         🔮 Espiritual
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Brujería') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Brujería')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Brujería') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Brujería')}
                     >
                       <Text>
                         🧹 Brujería
@@ -1365,56 +1380,56 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Juegos_de_mesa') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Juegos_de_mesa')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Juegos_de_mesa') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Juegos_de_mesa')}
                     >
                       <Text>
                         🎲 Juegos de mesa
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Jardinería') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Jardinería')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Jardinería') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Jardinería')}
                     >
                       <Text>
                         🌱 Jardinería
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Videojuegos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Videojuegos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Videojuegos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Videojuegos')}
                     >
                       <Text>
                         🎮 Videojuegos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Veer_la_tele') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Veer_la_tele')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Veer_la_tele') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Veer_la_tele')}
                     >
                       <Text>
                         📺 Veer la tele
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Fumar') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Fumar')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Fumar') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Fumar')}
                     >
                       <Text>
                         🚬 Fumar
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Noches_de_cine') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Noches_de_cine')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Noches_de_cine') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Noches_de_cine')}
                     >
                       <Text>
                         🍿 Noches de cine
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Leer') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Leer')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Leer') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Leer')}
                     >
                       <Text>
                         📚 Leer
@@ -1432,22 +1447,22 @@ const Hobbies = () => {
                     {/* CONTEUDO */}
                     <TouchableOpacity
                       style={[styles.HobbieSelect, selectedHobbies_page2.includes('Leal') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Leal')}
+                      onPress={() => toggleHobby_page3('Leal')}
                     >
                       <Text>
                         💙 Leal
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Divertida') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Divertida')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Divertida') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Divertida')}
                     >
                       <Text>
                         💙 Divertida
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Alegre') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Alegre') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Alegre')}
                     >
                       <Text>
@@ -1455,7 +1470,7 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Persona_tranquila') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Persona_tranquila') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Persona_tranquila')}
                     >
                       <Text>
@@ -1463,7 +1478,7 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Carismática') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Carismática') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Carismática')}
                     >
                       <Text>
@@ -1471,7 +1486,7 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Encatadora') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Encatadora') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Encatadora')}
                     >
                       <Text>
@@ -1479,15 +1494,15 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Relajada') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Relajada')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Relajada') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Relajada')}
                     >
                       <Text>
                         💙 Relajada
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Enérgica') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Enérgica') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Enérgica')}
                     >
                       <Text>
@@ -1505,7 +1520,7 @@ const Hobbies = () => {
                   <View style={styles.row_Hobbie_content}>
                     {/* CONTEUDO */}
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Aromaterapia') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Aromaterapia') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Aromaterapia')}
                     >
                       <Text>
@@ -1513,7 +1528,7 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('ASMR') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('ASMR') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('ASMR')}
                     >
                       <Text>
@@ -1521,7 +1536,7 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Meditación') && styles.selectedHobbie]}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Meditación') && styles.selectedHobbie]}
                       onPress={() => toggleHobby_page2('Meditación')}
                     >
                       <Text>
@@ -1529,40 +1544,40 @@ const Hobbies = () => {
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Naturaleza') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Naturaleza')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Naturaleza') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Naturaleza')}
                     >
                       <Text>
                         🌿 Naturaleza
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Productos_biológicos') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Productos_biológicos')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Productos_biológicos') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Productos_biológicos')}
                     >
                       <Text>
                         🥬 Productos biológicos
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Autocuidado') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Autocuidado')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Autocuidado') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Autocuidado')}
                     >
                       <Text>
                         💆‍♂️ Autocuidado
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Findes_de_spa') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Findes_de_spa')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Findes_de_spa') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Findes_de_spa')}
                     >
                       <Text>
                         🛁 Findes de spa
                       </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                      style={[styles.HobbieSelect, selectedHobbies_page2.includes('Llevar_un_diario') && styles.selectedHobbie]}
-                      onPress={() => toggleHobby_page2('Llevar_un_diario')}
+                      style={[styles.HobbieSelect, selectedHobbies_page3.includes('Llevar_un_diario') && styles.selectedHobbie]}
+                      onPress={() => toggleHobby_page3('Llevar_un_diario')}
                     >
                       <Text>
                         🖋️ Llevar un diario
@@ -1582,13 +1597,14 @@ const Hobbies = () => {
               </View>
               <View style={[styles.column_submit, styles.column_submit2]}>
                 <Text style={{ fontSize: 17 }}>
-                  {selectedHobbies_page2.length}/5 seleccionados
+                  {selectedHobbies_page3.length}/5 seleccionados
                 </Text>
               </View>
               <View style={[styles.column_submit, styles.column_submit3]}>
-                <TouchableOpacity onPress={handleNext}>
-                  <View style={[styles.circle]}>
-                    <Icon name="check" />
+                <TouchableOpacity onPress={handleNext}
+                  disabled={!allHobbiesSelected_page3}>
+                  <View style={[styles.circle, !allHobbiesSelected_page3 && styles.disabledButton]}>
+                    <Icon name="check" style={!allHobbiesSelected_page3 ? { color: 'white' } : styles.iconEnabled} />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -1623,8 +1639,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="Soltera"
-                        checked={check1}
-                        onPress={() => setCheck1(!check1)}
+                        checked={selectedSentimental === 'Soltera'}
+                        onPress={() => handleCheck('Soltera')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1638,8 +1654,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="En una relación"
-                        checked={check2}
-                        onPress={() => setCheck2(!check2)}
+                        checked={selectedSentimental === 'En una relación'}
+                        onPress={() => handleCheck('En una relación')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1653,8 +1669,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="Comprometida"
-                        checked={check3}
-                        onPress={() => setCheck3(!check3)}
+                        checked={selectedSentimental === 'Comprometida'}
+                        onPress={() => handleCheck('Comprometida')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1668,8 +1684,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="Casada"
-                        checked={check4}
-                        onPress={() => setCheck4(!check4)}
+                        checked={selectedSentimental === 'Casada'}
+                        onPress={() => handleCheck('Casada')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1683,8 +1699,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="Es complicado"
-                        checked={check5}
-                        onPress={() => setCheck5(!check5)}
+                        checked={selectedSentimental === 'Es complicado'}
+                        onPress={() => handleCheck('Es complicado')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1698,8 +1714,8 @@ const Hobbies = () => {
                         center
                         iconRight
                         title="Divorciada"
-                        checked={check6}
-                        onPress={() => setCheck6(!check6)}
+                        checked={selectedSentimental === 'Divorciada'}
+                        onPress={() => handleCheck('Divorciada')}
                         containerStyle={styles.CheckBox}
                         checkedColor="black"   // Define a cor do ícone quando está marcado
                         uncheckedColor="black" // Define a cor do ícone quando está desmarcado
@@ -1718,9 +1734,13 @@ const Hobbies = () => {
                   </TouchableOpacity>
                 </View>
                 <View style={[styles.column_submit, styles.column_submit3_page3]}>
-                  <TouchableOpacity onPress={handleNext}>
-                    <View style={[styles.circle]}>
-                      <Icon name="check" />
+                  <TouchableOpacity
+                    onPress={handleNext}
+                    disabled={!selectedSentimental}
+                  >
+                    <View style={selectedSentimental ? styles.circle : [styles.circle, styles.disabledButton]}>
+                      <Icon name="check"
+                        style={selectedSentimental ? selectedSentimental : { color: 'white' }} />
                     </View>
                   </TouchableOpacity>
                 </View>

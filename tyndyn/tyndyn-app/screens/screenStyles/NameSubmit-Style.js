@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     backgroundColor: 'black',
     borderRadius: 25,
-    width: '30%',
+    width: '40%',
     justifyContent: 'center',
     alignItems: 'center',
   },
