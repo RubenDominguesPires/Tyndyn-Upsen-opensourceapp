@@ -33,6 +33,12 @@ class User(AbstractUser):
     groups = models.ManyToManyField('auth.Group', related_name='+')
     user_permissions = models.ManyToManyField('auth.Permission', related_name='+')
 
+
+class Image(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    image = models.ImageField(upload_to='images/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
 class UserCountries(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE)
     has_been = models.JSONField(default=list,blank=True,null=True)

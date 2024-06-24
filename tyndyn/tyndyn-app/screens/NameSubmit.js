@@ -18,6 +18,7 @@ const NameSubmit = () => {
   const [isFocused, setIsFocused] = useState(false);
 
   //IMAGE SAVING (i think xD)
+  //IMAGES ___________________________________________________________________
   const [files, setFiles] = useState([Array(8).fill(null)]);
   const [error, setError] = useState(null);
 
@@ -62,7 +63,7 @@ const NameSubmit = () => {
 
   const allImagesAdded = files[1] && files[2];
   const allImagesAdded_page2 = files[3] && files[4] && files[5];
-
+  //IMAGES ___________________________________________________________________
   const [selectedGender, setSelectedGender] = useState(null);
 
   const handleCheck = (gender) => {
