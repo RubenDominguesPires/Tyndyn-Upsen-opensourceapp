@@ -25,6 +25,7 @@ urlpatterns = [
     path("logout/",UserLogout.as_view(),name="logout"),
     # Profile
     path("countries/",UserCountriesSaving.as_view(),name="countries"),
+    path("profile/",ProfileView.as_view(),name="profile"),
     # Preferences
     path("preference/",UserPreferenceSaving.as_view(),name="preference")
 ]

@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { CheckBox, Icon as RNEIcon } from '@rneui/themed';
 import { useNavigation } from '@react-navigation/native'; // Importação do hook useNavigation
 import * as ImagePicker from "expo-image-picker";
+import { Platform } from 'react-native';
 
 const NameSubmit = () => {
 
@@ -19,7 +20,7 @@ const NameSubmit = () => {
 
   //IMAGE SAVING (i think xD)
   //IMAGES ___________________________________________________________________
-  const [files, setFiles] = useState([Array(8).fill(null)]);
+  const [files, setFiles] = useState(Array(8).fill(null));
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -45,10 +46,12 @@ const NameSubmit = () => {
         aspect: [4, 3],
         quality: 1,
       });
-
+  
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const newFiles = [...files];
-        newFiles[index] = result.assets[0].uri;
+        // Ensure the URI is correctly formatted
+        const uri = Platform.OS === 'android' ? result.assets[0].uri : result.assets[0].uri.replace('file://', '');
+        newFiles[index] = uri;
         setFiles(newFiles);
         setError(null);
         console.log("Updated files array:", newFiles); // Log the updated array
@@ -62,7 +65,8 @@ const NameSubmit = () => {
   };
 
   const allImagesAdded = files[1] && files[2];
-  const allImagesAdded_page2 = files[3] && files[4] && files[5];
+  const allImagesAdded_page2 = true;
+
   //IMAGES ___________________________________________________________________
   const [selectedGender, setSelectedGender] = useState(null);
 
@@ -106,9 +110,43 @@ const NameSubmit = () => {
     setStep(step - 1);
   };
 
+  const handleImagesSubmit = async () => {
+    const formData = new FormData();
+    files.forEach((file, index) => {
+      if (file) {
+        formData.append('images', {
+          uri: Platform.OS === 'android' ? file : file.replace('file://', ''),
+          type: 'image/jpeg',  // Adjust the type according to your file type
+          name: `photo_${index}.jpg`,  // Adjust the name as needed
+        });
+        console.log(`Appending file ${index}:`, file);
+      }
+    });
+  
+    try {
+      console.log('Sending request to API...', formData);
+      const response = await fetch('http://192.168.1.10:8000/api/upload/image/', {
+        method: 'POST',
+        body: formData,
+      });
+  
+      console.log('Response status:', response.status);
+  
+      if (!response.ok) {
+        throw new Error(`Failed to upload images: ${response.statusText}`);
+      }
+  
+      const data = await response.json();
+      console.log('Success:', data);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+  
+  
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://192.168.1.13:8000/api/profile/', {
+      const response = await fetch('http://192.168.1.10:8000/api/profile/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -116,7 +154,7 @@ const NameSubmit = () => {
         body: JSON.stringify({
           username: name,
           dob: `${year}-${month}-${day}`,
-          gender: check1 ? "Mujer" : check2 ? "Hombre" : check3 ? "No binario" : "",
+          gender: selectedGender,
           show_gender: isEnabled,
           notifications: notifications,
           mode: check4 ? "Date" : check5 ? "BFF" : check6 ? "Bizz" : "",
@@ -680,8 +718,9 @@ const NameSubmit = () => {
               </View>
               <View style={styles.row}>
                 <TouchableOpacity style={styles.Button_page6} onPress={() => {
-                  handleSubmit();
-                  Hobbies();
+                  handleImagesSubmit();
+                  //handleSubmit();
+                  //Hobbies();
                 }}>
                   <Text style={styles.ButtonText_page6}>
                     Entendido

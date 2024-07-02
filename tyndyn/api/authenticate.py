@@ -57,6 +57,6 @@ class Auth():
         try:
             payload = self.authenticate(request)
             user_id = payload["id"]
-            return User.objects.get(pk=user_id)
+            return User.objects.filter(pk=user_id).first()
         except ValueError as e:
             return None

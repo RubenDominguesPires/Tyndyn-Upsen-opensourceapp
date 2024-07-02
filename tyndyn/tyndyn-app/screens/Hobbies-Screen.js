@@ -21,7 +21,6 @@ const Hobbies = () => {
       setSelectedHobbies([...selectedHobbies, hobby]);
     }
   };
-  console.log(selectedHobbies);
   const allHobbiesSelected_page2 = selectedHobbies.length === 3;
 
   const toggleHobby_page2 = (hobby_page2) => {
@@ -31,7 +30,6 @@ const Hobbies = () => {
       setSelectedHobbies_page2([...selectedHobbies_page2, hobby_page2]);
     }
   };
-  console.log(selectedHobbies_page2);
   const allHobbiesSelected = selectedHobbies_page2.length === 5;
 
   const toggleHobby_page3 = (hobby_page3) => {
@@ -41,7 +39,6 @@ const Hobbies = () => {
       setSelectedHobbies_page3([...selectedHobbies_page3, hobby_page3]);
     }
   };
-  console.log(selectedHobbies_page3);
   const allHobbiesSelected_page3 = selectedHobbies_page3.length === 5;
 
   //SAVE O CONTINENTE
@@ -71,38 +68,82 @@ const Hobbies = () => {
 
   const handleCheck = (sentimental) => {
     setSelectedSentimental(sentimental);
-    console.log(selectedSentimental);
   };
 
   const handleFocus = () => {
     setIsFocused(true);
   };
 
-  const get_info = () => {
-    setSelectedHobbies(prevSelectedHobbies => [
-      ...prevSelectedHobbies,
-      ...selectedHobbies_page2
-    ]);
+
+  const get_info_countries = async () => {
+    try {
+      const has_been = await AsyncStorage.getItem('selectedCountriesVisited');
+      const want_to_go = await AsyncStorage.getItem('selectedCountriesWishToVisit');
+      const data = {
+        has_been: has_been ? JSON.parse(has_been) : [],
+        want_to_go: want_to_go ? JSON.parse(want_to_go) : []
+      };
+      console.log(data);
+      return data;
+    } catch (error) {
+      console.error("Error fetching countries data from AsyncStorage:", error);
+      return { has_been: [], want_to_go: [] };
+    }
   };
 
   const handleSubmit = async () => {
     try {
-      get_info();
-      const response = await fetch('http://192.168.1.135:8000/api/save_preference/', {
+      const combinedHobbies = [
+        ...selectedHobbies,
+        ...selectedHobbies_page2,
+        ...selectedHobbies_page3
+      ];
+
+      const payload = {
+        "preferences": combinedHobbies
+      };
+      console.log("!! ",payload)
+      const response = await fetch('http://192.168.1.10:8000/api/preference/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          "preferences": selectedHobbies
-        })
+        body: JSON.stringify(payload)
       });
-
+      console.log(response.body);
+      if (!response.ok) {
+        // Check if the response is not ok (e.g., 404 or 500 status)
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, details: ${errorText}`);
+      }
+  
       const data = await response.json();
-
       console.log("Hobbies submitted successfully:", data);
     } catch (error) {
       console.error("Error submitting hobbies:", error);
+    }
+  };
+  
+
+  const submitcountries = async () => {
+    try {
+      const countriesData = await get_info_countries();
+      const response = await fetch('http://192.168.1.10:8000/api/countries/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(countriesData)
+      });
+      
+      const data = await response.json();
+      if (response.status == 200) {
+        handleNext();
+      } else {
+        throw new Error(data.message || "Failed to save countries.");
+      }
+    } catch (error) {
+      console.log("Error", error.toString());
     }
   };
 
@@ -1865,7 +1906,10 @@ const Hobbies = () => {
               </View>
             </View>
             <View style={styles.row}>
-              <TouchableOpacity style={styles.Button_page6} onPress={handleNext}>
+              <TouchableOpacity style={styles.Button_page6} onPress={() => {
+                  handleSubmit();
+                  submitcountries();
+                }}>
                 <Text style={styles.ButtonText_page4}>
                   Entendido
                 </Text>

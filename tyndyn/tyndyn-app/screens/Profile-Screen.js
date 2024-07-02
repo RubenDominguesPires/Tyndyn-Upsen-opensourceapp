@@ -7,7 +7,7 @@ const Profile = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('http://192.168.1.13:8000/api/profile')
+    fetch('http://192.168.1.10:8000/api/profile')
       .then((response) => response.json())
       .then((data) => {
         setProfile(data);

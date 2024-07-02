@@ -1,57 +1,41 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, Image, ScrollView } from 'react-native';
+import axios from 'axios';
 
 const FacebookLoginScreen = () => {
-  const [profile, setProfile] = useState(null);
+  const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('http://192.168.1.13:8000/api/profile')
-      .then((response) => response.json())
-      .then((data) => {
-        setProfile(data);
+    const fetchImages = async () => {
+      try {
+        const response = await axios.get('http://192.168.1.10:8000/api/upload/image/');
+        
+        setImages(response.data);
+      } catch (error) {
+        console.error('Error fetching images:', error);
+        setError('Failed to fetch images.');
+      } finally {
         setLoading(false);
-      })
-      .catch((error) => {
-        setError(error);
-        setLoading(false);
-      });
+      }
+    };
+
+    fetchImages();
   }, []);
-
-  if (loading) {
-    return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color="#0000ff" />
-      </View>
-    );
-  }
-
-  if (error) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.text}>Error: {error.message}</Text>
-      </View>
-    );
-  }
 
   return (
     <View style={styles.container}>
-      {profile ? (
-        <>
-          <Text style={styles.text}>ID: {profile.id}</Text>
-          <Text style={styles.text}>Username: {profile.username}</Text>
-          <Text style={styles.text}>Date of Birth: {profile.dob}</Text>
-          <Text style={styles.text}>Gender: {profile.gender}</Text>
-          <Text style={styles.text}>Location: {profile.location}</Text>
-          <Text style={styles.text}>Bio: {profile.bio}</Text>
-          <Text style={styles.text}>Notifications: {profile.notifications ? 'Enabled' : 'Disabled'}</Text>
-          <Text style={styles.text}>Show Gender: {profile.show_gender ? 'Yes' : 'No'}</Text>
-          <Text style={styles.text}>Mode: {profile.mode}</Text>
-        </>
-      ) : (
-        <Text style={styles.text}>No profile data available</Text>
-      )}
+      <Text style={styles.title}>User Images</Text>
+      {loading && <ActivityIndicator size="large" color="#0000ff" />}
+      {error && <Text style={styles.error}>{error}</Text>}
+      <ScrollView contentContainerStyle={styles.imageContainer}>
+        {images.map(image => (
+          <View key={image.id} style={styles.imageWrapper}>
+            <Image source={{ uri: image.image_url }} style={styles.image} />
+          </View>
+        ))}
+      </ScrollView>
     </View>
   );
 };
@@ -59,13 +43,30 @@ const FacebookLoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F5FCFF',
+    padding: 20,
+    backgroundColor: '#fff',
   },
-  text: {
-    fontSize: 16,
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  error: {
+    color: 'red',
+    marginBottom: 20,
+  },
+  imageContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  imageWrapper: {
     marginBottom: 10,
+  },
+  image: {
+    width: 200,
+    height: 200,
+    resizeMode: 'cover',
   },
 });
 

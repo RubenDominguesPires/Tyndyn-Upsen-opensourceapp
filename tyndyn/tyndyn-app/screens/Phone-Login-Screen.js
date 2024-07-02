@@ -24,7 +24,7 @@ const PhoneLoginScreen = () => {
   const sendPhoneNumber2 = async () => {
     navigation.navigate('NameSubmit')
     try {
-      const response = await fetch('http://192.168.1.13:8000/api/register/', {
+      const response = await fetch('http://192.168.1.10:8000/api/register/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
