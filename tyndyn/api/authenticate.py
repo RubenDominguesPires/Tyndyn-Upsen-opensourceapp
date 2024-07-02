@@ -33,21 +33,32 @@ class Auth():
         if user is None:
             return Response({"message": "Authentication failed"}, status=status.HTTP_401_UNAUTHORIZED)
         else:
-            payload = {
-                "id": user.id,
-                "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=600),
-                "iat": datetime.datetime.utcnow()
-            }
-            jwt_token = jwt.encode(payload, "secret", algorithm="HS256")
-            #if self._get_user_profile(user.id):
-            #    response_data = {"message":"Profile Found."}
-            #    response = Response(response_data, status=status.HTTP_200_OK)
-            #else:
-            response_data = {"message": "Login successful"}
-            response = Response(response_data, status=status.HTTP_201_CREATED)
-            response.set_cookie(key='jwt', value=jwt_token, httponly=True)
-            return response
-        
+            # payload = {
+            #     "id": user.id,
+            #     "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=600),
+            #     "iat": datetime.datetime.utcnow()
+            # }
+            # jwt_token = jwt.encode(payload, "secret", algorithm="HS256")
+            if self._get_user_profile(user.id):
+                response = self._encode(user.id)
+                response.data = {"message":"Profile Found."}
+                response.status_code = status.HTTP_200_OK
+                return response
+            else:
+               return self._encode(user.id) 
+            
+
+    def _encode(self,user_id):
+        payload = {
+            "id": user_id,
+            "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=600),
+            "iat": datetime.datetime.utcnow()
+        }
+        jwt_token = jwt.encode(payload, "secret", algorithm="HS256")
+        response_data = {"message": "Login successful"}
+        response = Response(response_data, status=status.HTTP_201_CREATED)
+        response.set_cookie(key='jwt', value=jwt_token, httponly=True)
+        return response
     def _get_user_profile(self,user_id):
         profile = get_object_or_404(User,id = user_id)
         return profile.has_created_profile
@@ -57,6 +68,6 @@ class Auth():
         try:
             payload = self.authenticate(request)
             user_id = payload["id"]
-            return User.objects.get(pk=user_id)
+            return User.objects.filter(pk=user_id).first()
         except ValueError as e:
             return None
