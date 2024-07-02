@@ -12,3 +12,4 @@ class ImageSerializer(serializers.ModelSerializer):
         image = validated_data.pop('image')
         instance = Image.objects.create(user=user, image=image)
         return instance
+    
