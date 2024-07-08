@@ -65,7 +65,7 @@ const NameSubmit = () => {
   };
 
   const allImagesAdded = files[1] && files[2];
-  const allImagesAdded_page2 = true;
+  const allImagesAdded_page2 = files.slice(3, 9).reduce((count, file) => file ? count + 1 :count,0)>=3;
 
   //IMAGES ___________________________________________________________________
   const [selectedGender, setSelectedGender] = useState(null);
