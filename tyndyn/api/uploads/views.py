@@ -12,7 +12,7 @@ class ImageUploadView(APIView):
     def get(self, request):
         auth = Auth()
         user_id = auth._get_user(request)
-        
+        print("BFKB",user_id)
         if user_id:
             images = Image.objects.filter(user=user_id)
         else:

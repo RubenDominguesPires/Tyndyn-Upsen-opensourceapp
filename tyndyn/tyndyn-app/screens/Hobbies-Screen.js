@@ -103,7 +103,7 @@ const Hobbies = () => {
         "preferences": combinedHobbies
       };
       console.log("!! ",payload)
-      const response = await fetch('http://192.168.1.10:8000/api/preference/', {
+      const response = await fetch('http://192.168.1.22:8000/api/preference/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -128,7 +128,7 @@ const Hobbies = () => {
   const submitcountries = async () => {
     try {
       const countriesData = await get_info_countries();
-      const response = await fetch('http://192.168.1.10:8000/api/countries/', {
+      const response = await fetch('http://192.168.1.22:8000/api/countries/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -138,7 +138,7 @@ const Hobbies = () => {
       
       const data = await response.json();
       if (response.status == 200) {
-        handleNext();
+        navigation.navigate('Profile');;
       } else {
         throw new Error(data.message || "Failed to save countries.");
       }

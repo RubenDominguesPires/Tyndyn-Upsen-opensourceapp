@@ -125,7 +125,7 @@ const NameSubmit = () => {
   
     try {
       console.log('Sending request to API...', formData);
-      const response = await fetch('http://192.168.1.10:8000/api/upload/image/', {
+      const response = await fetch('http://192.168.1.22:8000/api/upload/image/', {
         method: 'POST',
         body: formData,
       });
@@ -146,7 +146,7 @@ const NameSubmit = () => {
   
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://192.168.1.10:8000/api/profile/', {
+      const response = await fetch('http://192.168.1.22:8000/api/profile/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -719,8 +719,8 @@ const NameSubmit = () => {
               <View style={styles.row}>
                 <TouchableOpacity style={styles.Button_page6} onPress={() => {
                   handleImagesSubmit();
-                  //handleSubmit();
-                  //Hobbies();
+                  handleSubmit();
+                  Hobbies();
                 }}>
                   <Text style={styles.ButtonText_page6}>
                     Entendido

@@ -1,65 +1,37 @@
-import React, { useState, useEffect } from "react";
-import {
-  View, Text, Image, TouchableOpacity,
-  StyleSheet, Alert
-} from "react-native";
-import * as ImagePicker from "expo-image-picker";
-import styles from './screenStyles/facebook-login-style';
+// Profile.js
 
-const FacebookLoginScreen = () => {
-  const [file, setFile] = useState(null);
-  const [error, setError] = useState(null);
+import React from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+import axios from 'axios';
 
-  useEffect(() => {
-    (async () => {
-      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (status !== "granted") {
-        Alert.alert(
-          "Permission Denied",
-          "Sorry, we need camera roll permission to upload images."
-        );
-      }
-    })();
-  }, []);
-
-  const pickImage = async () => {
+const Profile = ({ navigation }) => {
+  const handleLogout = async () => {
     try {
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: true,
-        aspect: [4, 3],
-        quality: 1,
-      });
-
-      if (!result.canceled && result.assets && result.assets.length > 0) {
-        setFile(result.assets[0].uri);
-        setError(null);
-      } else {
-        setError("No image selected or operation cancelled.");
-      }
+      await axios.post('http://192.168.1.22:8000/api/logout/');
+      // Handle any additional logout logic (clearing local storage, navigating to login screen, etc.)
+      console.log('Logout successful');
+      // Navigate back to Login screen
+      navigation.navigate('Login');
     } catch (error) {
-      console.error(error);
-      setError("An error occurred while picking the image.");
+      console.error('Error logging out:', error);
+      // Handle error scenarios (display message, retry logout, etc.)
     }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>Add Image:</Text>
-
-      <TouchableOpacity style={styles.button} onPress={pickImage}>
-        {!file && <Text style={{ fontSize: 30 }}>+</Text>}
-        {file && (
-          <View>
-            <Image source={{ uri: file }} style={styles.image} />
-          </View>
-        )}
-      </TouchableOpacity>
-
-      {/* Display error message if there's an error */}
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      <Text>Welcome to your Profile!</Text>
+      <Button title="Logout" onPress={handleLogout} />
     </View>
   );
 };
 
-export default FacebookLoginScreen;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
+
+export default Profile;

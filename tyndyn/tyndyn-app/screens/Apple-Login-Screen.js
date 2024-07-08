@@ -10,7 +10,7 @@ const FacebookLoginScreen = () => {
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const response = await axios.get('http://192.168.1.10:8000/api/upload/image/');
+        const response = await axios.get('http://192.168.1.22:8000/api/upload/image/');
         
         setImages(response.data);
       } catch (error) {
